@@ -67,6 +67,18 @@
     box.addEventListener("click", function (e) { if (e.target === box || e.target.closest(".lightbox__close")) box.close(); });
   }
 
+  // My Bakes: "Read review" pop-ups
+  document.querySelectorAll("[data-review-open]").forEach(function (btn) {
+    var modal = document.getElementById(btn.getAttribute("data-review-open"));
+    if (!modal || !modal.showModal) { btn.hidden = true; return; }
+    btn.addEventListener("click", function () { modal.showModal(); });
+  });
+  document.querySelectorAll(".review-modal").forEach(function (modal) {
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal || e.target.closest("[data-review-close]")) modal.close();
+    });
+  });
+
   // Gentle fade-in as sections scroll into view
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {

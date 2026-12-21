@@ -5,96 +5,177 @@
 # category: weddings | celebrations | cupcakes | boxes
 # featured: true shows it on the home page too (keep it to about six)
 # credit: optional photographer credit
+# title: the type of cake, shown when you hover over the photo
+# date: month and year of the order, shown under the title.
+#   PLACEHOLDER: every date is "Month 2025" for now. Replace with the real month and year.
+# review: optional. Adds a "Read review" button on the photo that opens the review in a pop-up.
+#   PLACEHOLDER: the reviews below are lorem ipsum (placeholder: true). Replace with Tanya's real reviews.
 
 - image: four-tier-wedding-cake.jpg
+  title: "Four-tier wedding cake"
+  date: Month 2025
+  review:
+    quote: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.
+    name: Couple name
+    occasion: Wedding
+    placeholder: true
   alt: Four-tier white wedding cake decorated with piped pearls
   category: weddings
   featured: true
 - image: semi-naked-wedding-cake.jpg
+  title: "Semi-naked wedding cake"
+  date: Month 2025
   alt: Semi-naked wedding cake dressed with fresh flowers and greenery
   category: weddings
   featured: true
 - image: heart-lambeth-wedding-cake.jpg
+  title: "Lambeth heart wedding cake"
+  date: Month 2025
   alt: Heart-shaped vintage Lambeth cake with ruffled buttercream piping and gold initials
   category: weddings
   featured: true
 - image: love-and-cake-dessert-table.jpg
+  title: "Wedding dessert table"
+  date: Month 2025
   alt: Wedding dessert table with a small tiered cake, brownies and an "all you need is love and cake" sign
   category: weddings
   featured: true
   credit: onethousandwords
 - image: wildflower-wedding-cake.jpg
+  title: "Wildflower wedding cake"
+  date: Month 2025
   alt: Pale mint and gold wedding cake surrounded by wildflowers
   category: weddings
   featured: true
 - image: baileys-wedding-cupcakes.jpg
+  title: "Baileys cupcakes"
+  date: Month 2025
+  review:
+    quote: Curabitur pretium tincidunt lacus. Nulla gravida orci a odio. Nullam varius, turpis et commodo pharetra, est eros bibendum elit.
+    name: Couple name
+    occasion: Wedding
+    placeholder: true
   alt: Baileys cupcakes with purple buttercream swirls and gold hearts, with a wooden flavour tag
   category: cupcakes
   featured: true
 - image: just-married-heart-cake.jpg
+  title: '"Just Married" heart cake'
+  date: Month 2025
+  review:
+    quote: Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.
+    name: Couple name
+    occasion: Wedding
+    placeholder: true
   alt: Ivory heart-shaped Lambeth cake piped with "Just Married"
   category: weddings
 - image: rustic-wedding-dessert-table.jpg
+  title: "Rustic dessert buffet"
+  date: Month 2025
   alt: Rustic wedding dessert buffet with brownies, cookies and doughnuts beside a small wedding cake
   category: weddings
   credit: onethousandwords
 - image: lavender-marble-wedding-cake.jpg
+  title: "Lavender marble wedding cake"
+  date: Month 2025
   alt: Tall lavender marbled wedding cake with a "Happily Ever After" topper on a log slice
   category: weddings
 - image: vanilla-wedding-cupcakes.jpg
+  title: "Vanilla rose cupcakes"
+  date: Month 2025
   alt: Vanilla cupcakes topped with gold buttercream roses and a wooden flavour tag
   category: cupcakes
 - image: carrot-cake-cupcakes.jpg
+  title: "Carrot cake cupcakes"
+  date: Month 2025
   alt: Carrot cake cupcakes with cream cheese frosting and purple heart decorations
   category: cupcakes
 - image: pink-heart-birthday-cake.jpg
+  title: "Pink heart birthday cake"
+  date: Month 2025
+  review:
+    quote: Praesent dapibus, neque id cursus faucibus, tortor neque egestas augue, eu vulputate magna eros eu erat. Aliquam erat volutpat.
+    name: Client name
+    occasion: Birthday
+    placeholder: true
   alt: Pink vintage heart cake with ruffled piping and "Happy Birthday" written on top
   category: celebrations
 - image: purple-heart-lambeth-cake.jpg
+  title: "Lilac Lambeth heart cake"
+  date: Month 2025
   alt: Lilac heart-shaped cake with cream ruffled Lambeth piping
   category: celebrations
 - image: thirtieth-birthday-cake.jpg
+  title: "30th birthday cake"
+  date: Month 2025
   alt: Ivory buttercream birthday cake with pearls, pink roses and a "thirty" topper
   category: celebrations
 - image: fortieth-birthday-cake.jpg
+  title: "40th birthday cake"
+  date: Month 2025
   alt: Tall blush birthday cake with pearls, sugar flowers and a gold "40" topper
   category: celebrations
 - image: biscuit-drip-cake.jpg
+  title: "Biscuit drip cake"
+  date: Month 2025
   alt: Vanilla buttercream cake with a chocolate drip, topped with biscuits and buttercream rosettes
   category: celebrations
 - image: first-birthday-car-cake.jpg
+  title: "First birthday cake"
+  date: Month 2025
   alt: First birthday cake with a toy car, tyres and a number one topper
   category: celebrations
 - image: cupcake-box-buttercream-flowers.jpg
+  title: "Buttercream flower cupcakes"
+  date: Month 2025
   alt: Box of six cupcakes with piped buttercream flowers and chocolate swirls
   category: cupcakes
 - image: pastel-swirl-cupcakes.jpg
+  title: "Pastel swirl cupcakes"
+  date: Month 2025
   alt: Twelve cupcakes with pink and mint swirled buttercream
   category: cupcakes
 - image: floral-cupcake-box.jpg
+  title: "Floral cupcake box"
+  date: Month 2025
   alt: Box of six cupcakes in pink and yellow buttercream with sugar flowers and pearls
   category: cupcakes
 - image: raspberry-cupcakes.jpg
+  title: "Raspberry cupcakes"
+  date: Month 2025
   alt: Cupcakes topped with whipped frosting and fresh raspberries
   category: cupcakes
 - image: 18th-birthday-cupcakes.jpg
+  title: "18th birthday cupcakes"
+  date: Month 2025
   alt: Personalised 18th birthday cupcakes in pink and lilac buttercream
   category: cupcakes
 - image: giraffe-cupcakes.jpg
+  title: "Giraffe cupcakes"
+  date: Month 2025
   alt: Box of giraffe-face cupcakes for a children's party
   category: cupcakes
 - image: dog-cupcakes.jpg
+  title: "Dog cupcakes"
+  date: Month 2025
   alt: Twelve cupcakes piped to look like fluffy dogs
   category: cupcakes
 - image: puppy-cupcake-box.jpg
+  title: "Puppy cupcake box"
+  date: Month 2025
   alt: Box of six puppy-face cupcakes
   category: cupcakes
 - image: party-cupcakes.jpg
+  title: "Party cupcakes"
+  date: Month 2025
   alt: Plate of party cupcakes, including a giraffe, a rose and a cherry-topped cupcake
   category: cupcakes
 - image: christmas-postal-box.jpg
+  title: "Christmas postal box"
+  date: Month 2025
   alt: Christmas postal treat box with festive cupcakes, cookies and marshmallows
   category: boxes
 - image: treat-postal-box.jpg
+  title: "Postal treat box"
+  date: Month 2025
   alt: Postal treat box with cookies, cakesicles and heart-shaped bakes
   category: boxes

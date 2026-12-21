@@ -27,5 +27,5 @@ Nam nulla quam, gravida non, commodo a, sodales sit amet, nisi. Pellentesque fer
 
 <div class="callout">
   <h3>Planning your wedding cake?</h3>
-  <p>Tell me about your day and I'll come back to you with ideas and a personal quote. <a href="/contact/">Get in touch</a>.</p>
+  <p>Tell me about your bake and I'll come back to you with ideas and a personal quote. <a href="/contact/">Get in touch</a>.</p>
 </div>
