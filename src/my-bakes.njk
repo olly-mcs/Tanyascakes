@@ -1,0 +1,36 @@
+---
+layout: layouts/base.njk
+title: "My Bakes"
+description: "A gallery of wedding cakes, celebration cakes, cupcakes and postal treat boxes, all baked and hand decorated by Tanya's Patisserie in Dorset."
+---
+<section class="page-head">
+  <div class="container">
+    <p class="eyebrow">Gallery</p>
+    <h1>My <em>bakes</em></h1>
+    <p class="lead">Wedding cakes, celebration cakes, cupcakes and treat boxes. Every one baked from scratch and decorated by hand.</p>
+  </div>
+</section>
+<section class="section section--white" style="padding-top:3rem">
+  <div class="container">
+    <div class="filters" role="group" aria-label="Filter the gallery" hidden>
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="weddings" aria-pressed="false">Weddings</button>
+      <button type="button" data-filter="celebrations" aria-pressed="false">Celebrations</button>
+      <button type="button" data-filter="cupcakes" aria-pressed="false">Cupcakes</button>
+      <button type="button" data-filter="boxes" aria-pressed="false">Treat boxes</button>
+    </div>
+    <div class="gallery">
+      {%- for b in bakes %}
+      <figure class="gallery__item" data-category="{{ b.category }}">
+        <a href="/images/bakes/{{ b.image }}" data-lightbox><img src="/images/bakes/{{ b.image }}" alt="{{ b.alt }}" sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw"></a>
+        {%- if b.credit %}<figcaption>Photo: {{ b.credit }}</figcaption>{% endif %}
+      </figure>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+<dialog class="lightbox" aria-label="Photo">
+  <button class="lightbox__close" type="button" aria-label="Close">&times;</button>
+  <img src="data:," alt="" eleventy:ignore>
+  <p></p>
+</dialog>

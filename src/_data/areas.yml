@@ -1,0 +1,30 @@
+# Local landing pages, one per town (built by src/areas.njk at /wedding-cakes-<slug>/).
+# Copy marked "placeholder" is lorem ipsum, to be replaced with real local detail.
+- slug: poole
+  town: Poole
+  county: Dorset
+  image: semi-naked-wedding-cake.jpg
+  imageAlt: Semi-naked wedding cake dressed with fresh flowers and greenery
+  intro: From harbourside receptions to relaxed beach-side celebrations, I bake bespoke wedding cakes, cupcakes and dessert tables for couples marrying in and around Poole.
+  setting: harbour and coastal venues
+- slug: dorchester
+  town: Dorchester
+  county: Dorset
+  image: heart-lambeth-wedding-cake.jpg
+  imageAlt: Heart-shaped vintage Lambeth cake with ruffled buttercream piping and gold initials
+  intro: Planning a wedding in Dorchester or the surrounding villages? I create vintage, rustic and classic wedding cakes, all baked from scratch and delivered from my kitchen in Blandford.
+  setting: county town and countryside venues
+- slug: wimborne
+  town: Wimborne
+  county: Dorset
+  image: love-and-cake-dessert-table.jpg
+  imageAlt: Wedding dessert table with a small tiered cake, brownies and an "all you need is love and cake" sign
+  intro: Wimborne is just down the road from my Blandford kitchen, so it's one of my favourite places to deliver wedding cakes, cupcakes and full dessert buffets.
+  setting: market town and barn venues
+- slug: shaftesbury
+  town: Shaftesbury
+  county: Dorset
+  image: four-tier-wedding-cake.jpg
+  imageAlt: Four-tier white wedding cake decorated with piped pearls
+  intro: For couples tying the knot in Shaftesbury and across North Dorset, I bake bespoke wedding cakes and desserts that taste every bit as good as they look.
+  setting: hilltop town and country house venues

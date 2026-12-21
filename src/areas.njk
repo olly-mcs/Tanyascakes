@@ -1,0 +1,127 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: areas
+  size: 1
+  alias: area
+permalink: "/wedding-cakes-{{ area.slug }}/"
+eleventyComputed:
+  fullTitle: "Wedding Cakes {{ area.town }}, {{ area.county }} | Tanya's Patisserie"
+  description: "Bespoke wedding cakes, cupcakes and dessert tables in {{ area.town }}, {{ area.county }}. Baked from scratch in nearby Blandford, with vegan and allergen-friendly options. Delivery and set-up available."
+  ogImage: "{{ area.image }}"
+---
+<section class="page-head page-head--split">
+  <div class="container">
+    <div>
+      <p class="eyebrow">Wedding cakes · {{ area.town }}, {{ area.county }}</p>
+      <h1>Wedding cakes in <em>{{ area.town }}</em></h1>
+      <p class="lead">{{ area.intro }}</p>
+      <div class="button-row">
+        <a class="button" href="/contact/">Check my availability</a>
+        <a class="button button--ghost" href="/my-bakes/">See my bakes</a>
+      </div>
+    </div>
+    <div class="page-head__media">
+      <img src="/images/bakes/{{ area.image }}" alt="{{ area.imageAlt }}" sizes="(max-width: 860px) 90vw, 40vw" loading="eager">
+    </div>
+  </div>
+</section>
+
+<div class="strip" aria-label="What I offer">
+  <ul>
+    <li>Delivered to {{ area.town }}</li>
+    <li>Vegan &amp; gluten free</li>
+    <li>Custom-priced</li>
+    <li>Baked from scratch</li>
+  </ul>
+</div>
+
+<section class="section section--white">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">For your {{ area.town }} wedding</p>
+      <h2>Cakes and desserts <em>your way</em></h2>
+      <p class="lead">Whether you're after a classic tiered cake, cupcakes a plenty or a full dessert buffet, it's about what works best for you and your wedding.</p>
+    </div>
+    <div class="promises">
+      <div class="promise"><h3>Wedding cakes</h3><p>Semi-naked and rustic, vintage Lambeth piping or clean classic tiers, all in silky buttercream and designed around your day.</p></div>
+      <div class="promise"><h3>Dessert tables</h3><p>Brownies, NYC-style cookies, cakesicles and cupcakes, laid out for your guests to help themselves.</p></div>
+      <div class="promise"><h3>Allergen-friendly</h3><p>Vegan, gluten-free and nut-free bakes, so every guest at your {{ area.town }} wedding can enjoy a sweet treat.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split">
+    <div class="split__media reveal">
+      <img src="/images/bakes/love-and-cake-dessert-table.jpg" alt="Wedding dessert table with a small tiered cake and brownies" sizes="(max-width: 860px) 100vw, 50vw">
+    </div>
+    <div class="split__text reveal">
+      <p class="eyebrow">Local to you</p>
+      <h2>Baking for {{ area.town }}'s <em>{{ area.setting }}</em></h2>
+      {% include "placeholder-tag.njk" %}
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+      <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.</p>
+      <p>My kitchen is in Blandford, so I can deliver and set up your cake at your {{ area.town }} venue, with delivery priced by distance.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--blush">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">How it works</p>
+      <h2>From first message to <em>first slice</em></h2>
+    </div>
+    <div class="promises">
+      <div class="promise"><h3>Tell me about your day</h3><p>Send me your date, venue, guest numbers and any ideas or photos you love, plus any dietary needs.</p></div>
+      <div class="promise"><h3>Your personal quote</h3><p>I'll suggest designs and flavours and send you a quote for exactly the desserts you want. No standard fee.</p></div>
+      <div class="promise"><h3>Baked and delivered</h3><p>Everything is baked from scratch close to your date, then delivered and set up at your venue in {{ area.town }}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--white">
+  <div class="container">
+    <div class="section-head"><p class="eyebrow">Recent bakes</p><h2>Wedding cake <em>inspiration</em></h2></div>
+    <div class="mosaic">
+      {%- for b in bakes | byCategory("weddings") | head(6) %}
+      <a href="/my-bakes/"><img src="/images/bakes/{{ b.image }}" alt="{{ b.alt }}" sizes="(max-width: 640px) 50vw, 33vw"></a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container faq">
+    <div class="section-head"><p class="eyebrow">Questions</p><h2>Wedding cakes in {{ area.town }}: <em>FAQs</em></h2></div>
+    <details open>
+      <summary>Do you deliver wedding cakes to {{ area.town }}?</summary>
+      <div class="faq__answer"><p>Yes. I deliver and set up wedding cakes and dessert tables at venues in and around {{ area.town }}. Delivery is priced by distance from my kitchen in Blandford.</p></div>
+    </details>
+    <details>
+      <summary>How much does a wedding cake cost?</summary>
+      <div class="faq__answer"><p>Every cake is bespoke, so I give a personal quote for each wedding based on your guest numbers, design and flavours. You pay for your desserts rather than a standard fee, and no budget is too small to talk about.</p></div>
+    </details>
+    <details>
+      <summary>Can you make a vegan or gluten-free wedding cake?</summary>
+      <div class="faq__answer"><p>Yes. I make vegan, gluten-free, nut-free and other allergen-friendly bakes. Just let me know about any dietary needs when you ask for a quote.</p></div>
+    </details>
+    <details>
+      <summary>How far ahead should I book?</summary>
+      <div class="faq__answer"><p>As early as you can, especially for summer weekends. If I have a slot free, I'll always try to fit you in at short notice. Read my guide on <a href="/inspiration/how-to-choose-the-right-wedding-cake-maker/">how to choose a wedding cake maker</a> for more tips.</p></div>
+    </details>
+  </div>
+</section>
+
+<section class="section section--white">
+  <div class="container center">
+    <p class="eyebrow">Also covering</p>
+    <div class="areas" style="margin-top:1rem">
+      {%- for a in areas %}{% if a.slug != area.slug %}
+      <a class="area-link" href="/wedding-cakes-{{ a.slug }}/"><strong>{{ a.town }}</strong><span>Wedding cakes in {{ a.town }}</span></a>
+      {%- endif %}{% endfor %}
+      <a class="area-link" href="/"><strong>Dorset</strong><span>All of Dorset &amp; beyond</span></a>
+    </div>
+  </div>
+</section>

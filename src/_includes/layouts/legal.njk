@@ -1,0 +1,17 @@
+---
+layout: layouts/base.njk
+bodyClass: legal
+---
+<section class="page-head">
+  <div class="container">
+    <p class="eyebrow">The small print</p>
+    <h1>{{ title }}</h1>
+    <p class="lead">Last updated {{ updated }}</p>
+  </div>
+</section>
+<section class="section section--white" style="padding-top:3rem">
+  <div class="container prose">
+    <p class="legal-note"><strong>Draft for review.</strong> This is a starting point, not legal advice. Tanya should check it matches how she works, and fill in anything in [square brackets], before the site goes live.</p>
+    {{ content | safe }}
+  </div>
+</section>

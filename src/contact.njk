@@ -1,0 +1,63 @@
+---
+layout: layouts/base.njk
+title: "Contact"
+description: "Enquire about a bespoke wedding cake, cupcakes or a dessert table from Tanya's Patisserie. Collection from Blandford, Dorset, with delivery across the South West."
+---
+<section class="page-head">
+  <div class="container">
+    <p class="eyebrow">Get in touch</p>
+    <h1>Let's talk <em>cake</em></h1>
+    <p class="lead">Tell me about your celebration and I'll get back to you about availability and a personal quote.</p>
+  </div>
+</section>
+<section class="section section--blush" style="padding-top:3rem">
+  <div class="container contact-grid">
+    <div>
+      <h2>How to <em>reach me</em></h2>
+      <p>Fill in the form, email me, or send me a message on Instagram or Facebook. I'll reply as soon as I can. Please check your spam folder for my reply, just in case.</p>
+      <ul class="contact-details">
+        <li><span>Email</span><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+        <li><span>Instagram</span><a href="{{ site.instagram }}" rel="noopener">{{ site.handle }}</a></li>
+        <li><span>Facebook</span><a href="{{ site.facebook }}" rel="noopener">{{ site.name }}</a></li>
+        <li><span>Collection</span>From {{ site.town }}, {{ site.county }}</li>
+        <li><span>Delivery</span>Across {{ site.areasText }}. Please ask about your area.</li>
+      </ul>
+    </div>
+    <form class="form" name="enquiry" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="company">
+      <input type="hidden" name="form-name" value="enquiry">
+      <p class="hidden-field"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+      <div class="form__grid">
+        <div><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div><label for="f-email">Email</label><input id="f-email" type="email" name="email" autocomplete="email" required></div>
+        <div><label for="f-phone">Phone <span class="optional">(optional)</span></label><input id="f-phone" type="tel" name="phone" autocomplete="tel"></div>
+        <div><label for="f-occasion">Occasion</label>
+          <select id="f-occasion" name="occasion" required>
+            <option value="">Please choose</option>
+            <option>Wedding</option>
+            <option>Birthday or anniversary</option>
+            <option>Postal treat box</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div><label for="f-date">Date</label><input id="f-date" type="date" name="date"></div>
+        <div><label for="f-venue">Venue or town</label><input id="f-venue" name="venue" placeholder="Where's the celebration?"></div>
+        <div><label for="f-guests">Number of guests <span class="optional">(roughly)</span></label><input id="f-guests" type="number" name="guests" min="1" inputmode="numeric"></div>
+        <div><label for="f-budget">Budget <span class="optional">(optional)</span></label><input id="f-budget" name="budget" placeholder="e.g. £300"></div>
+        <fieldset class="form__full">
+          <legend>What are you thinking of?</legend>
+          <div class="checks">
+            <label><input type="checkbox" name="interested-in" value="Tiered cake"> Tiered cake</label>
+            <label><input type="checkbox" name="interested-in" value="Cupcakes"> Cupcakes</label>
+            <label><input type="checkbox" name="interested-in" value="Dessert table"> Dessert table</label>
+            <label><input type="checkbox" name="interested-in" value="Cookies or brownies"> Cookies or brownies</label>
+            <label><input type="checkbox" name="interested-in" value="Not sure yet"> Not sure yet</label>
+          </div>
+        </fieldset>
+        <div class="form__full"><label for="f-dietary">Allergies or dietary needs <span class="optional">(vegan, gluten free, nut free…)</span></label><input id="f-dietary" name="dietary"></div>
+        <div class="form__full"><label for="f-message">Tell me about your ideas</label><textarea id="f-message" name="message" required placeholder="Colours, flavours, style, anything you love…"></textarea></div>
+      </div>
+      <div class="button-row"><button class="button" type="submit">Send my enquiry</button></div>
+      <p class="form__note">I'll only use your details to reply to your enquiry. See my <a href="/privacy-policy/">privacy policy</a>.</p>
+    </form>
+  </div>
+</section>

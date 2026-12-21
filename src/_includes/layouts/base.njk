@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <script>document.documentElement.classList.add("js")</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- set pageTitle = (title + " | " + site.name) if title and not fullTitle else (fullTitle or site.name) %}
+  {%- set pageUrl = site.url + page.url %}
+  {%- set og = ogImage or image or "four-tier-wedding-cake.jpg" %}
+  {%- set shareImage = site.url + (og if og.startsWith("/") else "/images/bakes/" + og) %}
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ description }}">
+  <link rel="canonical" href="{{ pageUrl }}">
+  <meta property="og:type" content="{{ 'article' if tags and 'post' in tags else 'website' }}">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ pageTitle }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:url" content="{{ pageUrl }}">
+  <meta property="og:image" content="{{ shareImage }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#612080">
+  <link rel="icon" href="/images/favicon.png" type="image/png">
+  <link rel="preload" href="/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/work-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css">
+  {% include "schema.njk" %}
+  {%- if noindex %}<meta name="robots" content="noindex">{% endif %}
+</head>
+<body class="{{ bodyClass }}">
+  <a class="skip-link" href="#main">Skip to content</a>
+  {% include "header.njk" %}
+  <main id="main">
+    {{ content | safe }}
+  </main>
+  {% include "footer.njk" %}
+  {% include "cookie-banner.njk" %}
+  <script src="/js/site.js" defer></script>
+</body>
+</html>

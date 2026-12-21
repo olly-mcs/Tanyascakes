@@ -1,0 +1,41 @@
+{#- Search engine details about the business (shown on every page) -#}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Bakery",
+  "@id": "{{ site.url }}/#business",
+  "name": "{{ site.name }}",
+  "url": "{{ site.url }}/",
+  "logo": "{{ site.url }}/images/logo.png",
+  "image": "{{ site.url }}/images/bakes/four-tier-wedding-cake.jpg",
+  "description": "Bespoke wedding cakes, cupcakes and dessert tables, baked from scratch in Blandford, Dorset. Vegan, gluten-free and allergen-friendly bakes available.",
+  "email": "{{ site.email }}",
+  "address": { "@type": "PostalAddress", "addressLocality": "Blandford Forum", "addressRegion": "Dorset", "addressCountry": "GB" },
+  "areaServed": [{% for a in site.areas %}{ "@type": "AdministrativeArea", "name": "{{ a }}" }{% if not loop.last %}, {% endif %}{% endfor %}],
+  "sameAs": ["{{ site.instagram }}", "{{ site.facebook }}"]
+}
+</script>
+{%- if tags and "post" in tags %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": {{ title | dump | safe }},
+  "description": {{ description | dump | safe }},
+  "image": "{{ site.url }}/images/bakes/{{ ogImage or image }}",
+  "datePublished": "{{ page.date | isoDate }}",
+  "author": { "@type": "Person", "name": "Tanya" },
+  "publisher": { "@id": "{{ site.url }}/#business" },
+  "mainEntityOfPage": "{{ site.url }}{{ page.url }}"
+}
+</script>
+{%- endif %}
+{%- if faqSchema %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [{% for f in faqs %}{ "@type": "Question", "name": {{ f.q | dump | safe }}, "acceptedAnswer": { "@type": "Answer", "text": {{ f.a | striptags | dump | safe }} } }{% if not loop.last %}, {% endif %}{% endfor %}]
+}
+</script>
+{%- endif %}

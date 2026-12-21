@@ -1,0 +1,26 @@
+---
+layout: layouts/base.njk
+---
+<article>
+  <header class="article-head">
+    <div class="container">
+      <p class="post-meta">{{ category }} · {{ page.date | readableDate }}{% if readingTime %} · {{ readingTime }}{% endif %}</p>
+      <h1>{{ title }}</h1>
+      {% if placeholder %}{% include "placeholder-tag.njk" %}{% endif %}
+    </div>
+  </header>
+  <div class="article-hero"><img src="/images/bakes/{{ image }}" alt="{{ imageAlt }}" sizes="(max-width: 1100px) 95vw, 1100px" loading="eager"></div>
+  <div class="container prose">
+    {{ content | safe }}
+  </div>
+</article>
+<section class="section">
+  <div class="container">
+    <div class="section-head"><p class="eyebrow">Keep reading</p><h2>More <em>inspiration</em></h2></div>
+    <div class="post-grid">
+      {%- for post in collections.post | reverse | exceptUrl(page.url) | head(3) %}
+      {% include "post-card.njk" %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>

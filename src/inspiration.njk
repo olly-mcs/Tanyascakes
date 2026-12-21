@@ -1,0 +1,19 @@
+---
+layout: layouts/base.njk
+title: "Wedding Cake Inspiration & Advice"
+description: "Wedding cake ideas, real weddings and practical advice from Tanya's Patisserie, a bespoke cake maker in Blandford, Dorset."
+---
+<section class="page-head">
+  <div class="container">
+    <p class="eyebrow">The journal</p>
+    <h1>Inspiration &amp; <em>advice</em></h1>
+    <p class="lead">Ideas, real weddings and honest advice to help you plan the sweetest part of your day.</p>
+  </div>
+</section>
+<section class="section section--white" style="padding-top:3rem">
+  <div class="container post-grid post-grid--feature">
+    {%- for post in collections.post | reverse %}
+    {% include "post-card.njk" %}
+    {%- endfor %}
+  </div>
+</section>

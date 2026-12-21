@@ -1,0 +1,37 @@
+---
+layout: layouts/base.njk
+title: "Reviews"
+description: "Kind words from couples and customers about their wedding cakes, cupcakes and treats from Tanya's Patisserie in Dorset."
+---
+<section class="page-head">
+  <div class="container">
+    <p class="eyebrow">Kind words</p>
+    <h1>Reviews &amp; <em>testimonials</em></h1>
+    <p class="lead">What couples and customers say about their cakes and treats.</p>
+  </div>
+</section>
+<section class="section section--blush">
+  <div class="container reviews">
+    {%- for r in reviews %}
+    <article class="review reveal">
+      <img src="/images/bakes/{{ r.image }}" alt="" sizes="(max-width: 560px) 100vw, 25vw">
+      <div class="review__body">
+        {% if r.placeholder %}{% include "placeholder-tag.njk" %}{% endif %}
+        <p class="stars" aria-hidden="true">★★★★★</p>
+        <blockquote>{{ r.quote }}</blockquote>
+        <cite>{{ r.name }} · {{ r.occasion }}</cite>
+      </div>
+    </article>
+    {%- endfor %}
+  </div>
+</section>
+<section class="section">
+  <div class="container narrow center">
+    <h2>Had a bake from me?</h2>
+    <p class="lead">I'd love to hear how it went. You can leave a review on Facebook or send me a message.</p>
+    <div class="button-row">
+      <a class="button" href="{{ site.facebook }}/reviews" rel="noopener">Review on Facebook</a>
+      <a class="button button--ghost" href="/contact/">Send a message</a>
+    </div>
+  </div>
+</section>

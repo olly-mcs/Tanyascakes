@@ -1,13 +1,12 @@
 # Tanya's Patisserie
 
-Website for https://www.tanyaspatisserie.co.uk/
+Website for https://www.tanyaspatisserie.co.uk/: bespoke wedding cakes, cupcakes and dessert tables in Blandford, Dorset.
+Built with [Eleventy](https://www.11ty.dev/) and hosted on Netlify. A Studio DT1 build.
 
-Right now this is a simple "coming soon" holding page: plain HTML and CSS, no build step.
+```bash
+npm install
+npm start        # local preview at http://localhost:8080
+npm run build    # production build into _site/
+```
 
-| What | File |
-| --- | --- |
-| Page | `index.html` |
-| Styles | `styles.css` |
-| Netlify settings | `netlify.toml` (publishes the repository root) |
-
-Every push to `main` deploys automatically once the repository is connected to Netlify.
+See `CLAUDE.md` for where everything lives and how to make common changes.

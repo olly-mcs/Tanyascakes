@@ -1,0 +1,100 @@
+# The "My Bakes" gallery. To add a photo:
+#   1. Put the photo in src/images/bakes/ (any size: it is resized automatically).
+#   2. Add an entry below. The first entries show first.
+#
+# category: weddings | celebrations | cupcakes | boxes
+# featured: true shows it on the home page too (keep it to about six)
+# credit: optional photographer credit
+
+- image: four-tier-wedding-cake.jpg
+  alt: Four-tier white wedding cake decorated with piped pearls
+  category: weddings
+  featured: true
+- image: semi-naked-wedding-cake.jpg
+  alt: Semi-naked wedding cake dressed with fresh flowers and greenery
+  category: weddings
+  featured: true
+- image: heart-lambeth-wedding-cake.jpg
+  alt: Heart-shaped vintage Lambeth cake with ruffled buttercream piping and gold initials
+  category: weddings
+  featured: true
+- image: love-and-cake-dessert-table.jpg
+  alt: Wedding dessert table with a small tiered cake, brownies and an "all you need is love and cake" sign
+  category: weddings
+  featured: true
+  credit: onethousandwords
+- image: wildflower-wedding-cake.jpg
+  alt: Pale mint and gold wedding cake surrounded by wildflowers
+  category: weddings
+  featured: true
+- image: baileys-wedding-cupcakes.jpg
+  alt: Baileys cupcakes with purple buttercream swirls and gold hearts, with a wooden flavour tag
+  category: cupcakes
+  featured: true
+- image: just-married-heart-cake.jpg
+  alt: Ivory heart-shaped Lambeth cake piped with "Just Married"
+  category: weddings
+- image: rustic-wedding-dessert-table.jpg
+  alt: Rustic wedding dessert buffet with brownies, cookies and doughnuts beside a small wedding cake
+  category: weddings
+  credit: onethousandwords
+- image: lavender-marble-wedding-cake.jpg
+  alt: Tall lavender marbled wedding cake with a "Happily Ever After" topper on a log slice
+  category: weddings
+- image: vanilla-wedding-cupcakes.jpg
+  alt: Vanilla cupcakes topped with gold buttercream roses and a wooden flavour tag
+  category: cupcakes
+- image: carrot-cake-cupcakes.jpg
+  alt: Carrot cake cupcakes with cream cheese frosting and purple heart decorations
+  category: cupcakes
+- image: pink-heart-birthday-cake.jpg
+  alt: Pink vintage heart cake with ruffled piping and "Happy Birthday" written on top
+  category: celebrations
+- image: purple-heart-lambeth-cake.jpg
+  alt: Lilac heart-shaped cake with cream ruffled Lambeth piping
+  category: celebrations
+- image: thirtieth-birthday-cake.jpg
+  alt: Ivory buttercream birthday cake with pearls, pink roses and a "thirty" topper
+  category: celebrations
+- image: fortieth-birthday-cake.jpg
+  alt: Tall blush birthday cake with pearls, sugar flowers and a gold "40" topper
+  category: celebrations
+- image: biscuit-drip-cake.jpg
+  alt: Vanilla buttercream cake with a chocolate drip, topped with biscuits and buttercream rosettes
+  category: celebrations
+- image: first-birthday-car-cake.jpg
+  alt: First birthday cake with a toy car, tyres and a number one topper
+  category: celebrations
+- image: cupcake-box-buttercream-flowers.jpg
+  alt: Box of six cupcakes with piped buttercream flowers and chocolate swirls
+  category: cupcakes
+- image: pastel-swirl-cupcakes.jpg
+  alt: Twelve cupcakes with pink and mint swirled buttercream
+  category: cupcakes
+- image: floral-cupcake-box.jpg
+  alt: Box of six cupcakes in pink and yellow buttercream with sugar flowers and pearls
+  category: cupcakes
+- image: raspberry-cupcakes.jpg
+  alt: Cupcakes topped with whipped frosting and fresh raspberries
+  category: cupcakes
+- image: 18th-birthday-cupcakes.jpg
+  alt: Personalised 18th birthday cupcakes in pink and lilac buttercream
+  category: cupcakes
+- image: giraffe-cupcakes.jpg
+  alt: Box of giraffe-face cupcakes for a children's party
+  category: cupcakes
+- image: dog-cupcakes.jpg
+  alt: Twelve cupcakes piped to look like fluffy dogs
+  category: cupcakes
+- image: puppy-cupcake-box.jpg
+  alt: Box of six puppy-face cupcakes
+  category: cupcakes
+- image: party-cupcakes.jpg
+  alt: Plate of party cupcakes, including a giraffe, a rose and a cherry-topped cupcake
+  category: cupcakes
+- image: christmas-postal-box.jpg
+  alt: Christmas postal treat box with festive cupcakes, cookies and marshmallows
+  category: boxes
+- image: treat-postal-box.jpg
+  alt: Postal treat box with cookies, cakesicles and heart-shaped bakes
+  category: boxes
