@@ -81,16 +81,6 @@ p { margin: 0 0 1.1em; }
 .section--plum h2 em { color: var(--gold); }
 .lead { font-size: var(--fs-lead); color: var(--muted); }
 
-.eyebrow {
-  font-family: var(--sans);
-  font-size: var(--fs-eyebrow);
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--gold-deep);
-  margin-bottom: 1rem;
-}
-.section--plum .eyebrow { color: var(--gold); }
 .gold-rule { width: 3.5rem; height: 1px; background: var(--gold); border: 0; margin: 1.75rem 0; }
 .center .gold-rule { margin-inline: auto; }
 
@@ -373,7 +363,6 @@ p { margin: 0 0 1.1em; }
 .cta-band { position: relative; background: var(--plum) url("/images/pattern.svg") center / 420px; color: #f3e9f5; text-align: center; padding-block: var(--section); }
 .cta-band h2 { color: var(--white); font-size: var(--fs-h1); }
 .cta-band h2 em { color: var(--gold); }
-.cta-band .eyebrow { color: var(--gold); }
 .cta-band .container { margin-inline: auto; }
 .site-footer { background: var(--plum-dark); color: #d9c9de; font-size: 0.95rem; padding-top: clamp(3.5rem, 7vw, 5rem); }
 .site-footer a { color: #f3e9f5; text-decoration: none; }

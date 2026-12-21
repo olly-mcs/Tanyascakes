@@ -13,7 +13,6 @@ eleventyComputed:
 <section class="page-head page-head--split">
   <div class="container">
     <div>
-      <p class="eyebrow">Wedding cakes · {{ area.town }}, {{ area.county }}</p>
       <h1>Wedding cakes in <em>{{ area.town }}</em></h1>
       <p class="lead">{{ area.intro }}</p>
       <div class="button-row">
@@ -39,7 +38,6 @@ eleventyComputed:
 <section class="section section--white">
   <div class="container">
     <div class="section-head">
-      <p class="eyebrow">For your {{ area.town }} wedding</p>
       <h2>Cakes and desserts <em>your way</em></h2>
       <p class="lead">Whether you're after a classic tiered cake, cupcakes a plenty or a full dessert buffet, it's about what works best for you and your wedding.</p>
     </div>
@@ -57,7 +55,6 @@ eleventyComputed:
       <img src="/images/bakes/love-and-cake-dessert-table.jpg" alt="Wedding dessert table with a small tiered cake and brownies" sizes="(max-width: 860px) 100vw, 50vw">
     </div>
     <div class="split__text reveal">
-      <p class="eyebrow">Local to you</p>
       <h2>Baking for {{ area.town }}'s <em>{{ area.setting }}</em></h2>
       {% include "placeholder-tag.njk" %}
       <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
@@ -70,7 +67,6 @@ eleventyComputed:
 <section class="section section--blush">
   <div class="container">
     <div class="section-head">
-      <p class="eyebrow">How it works</p>
       <h2>From first message to <em>first slice</em></h2>
     </div>
     <div class="promises">
@@ -83,7 +79,7 @@ eleventyComputed:
 
 <section class="section section--white">
   <div class="container">
-    <div class="section-head"><p class="eyebrow">Recent bakes</p><h2>Wedding cake <em>inspiration</em></h2></div>
+    <div class="section-head"><h2>Wedding cake <em>inspiration</em></h2></div>
     <div class="mosaic">
       {%- for b in bakes | byCategory("weddings") | head(6) %}
       <a href="/my-bakes/"><img src="/images/bakes/{{ b.image }}" alt="{{ b.alt }}" sizes="(max-width: 640px) 50vw, 33vw"></a>
@@ -94,7 +90,7 @@ eleventyComputed:
 
 <section class="section">
   <div class="container faq">
-    <div class="section-head"><p class="eyebrow">Questions</p><h2>Wedding cakes in {{ area.town }}: <em>FAQs</em></h2></div>
+    <div class="section-head"><h2>Wedding cakes in {{ area.town }}: <em>FAQs</em></h2></div>
     <details open>
       <summary>Do you deliver wedding cakes to {{ area.town }}?</summary>
       <div class="faq__answer"><p>Yes. I deliver and set up wedding cakes and dessert tables at venues in and around {{ area.town }}. Delivery is priced by distance from my kitchen in Blandford.</p></div>
@@ -116,8 +112,8 @@ eleventyComputed:
 
 <section class="section section--white">
   <div class="container center">
-    <p class="eyebrow">Also covering</p>
-    <div class="areas" style="margin-top:1rem">
+    <h2>Also <em>covering</em></h2>
+    <div class="areas">
       {%- for a in areas %}{% if a.slug != area.slug %}
       <a class="area-link" href="/wedding-cakes-{{ a.slug }}/"><strong>{{ a.town }}</strong><span>Wedding cakes in {{ a.town }}</span></a>
       {%- endif %}{% endfor %}
