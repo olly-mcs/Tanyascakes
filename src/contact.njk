@@ -3,8 +3,9 @@ layout: layouts/base.njk
 title: "Contact"
 pageKey: contact
 ---
-<section class="page-head">
+<section class="page-head page-head--illo">
   <div class="container">
+    {%- set illo = "flour" %}{%- set illoClass = "illo--head" %}{% include "illo.njk" %}
     <h1>{{ pages["contact"].title | inline | safe }}</h1>
     <p class="lead">{{ pages["contact"].lead }}</p>
   </div>
@@ -12,7 +13,6 @@ pageKey: contact
 <section class="section section--blush" style="padding-top:3rem">
   <div class="container contact-grid">
     <div>
-      <img class="doodle doodle--contact" src="/images/doodles/whisk.svg" alt="" width="170" height="60" eleventy:ignore>
       {%- set c = pages.contact %}
       <h2>{{ c.detailsTitle | inline | safe }}</h2>
       <p>{{ c.detailsText }}</p>

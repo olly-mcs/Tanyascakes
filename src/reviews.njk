@@ -3,8 +3,9 @@ layout: layouts/base.njk
 title: "Reviews"
 pageKey: reviews
 ---
-<section class="page-head">
+<section class="page-head page-head--illo">
   <div class="container">
+    {%- set illo = "heart-cutter" %}{%- set illoClass = "illo--head" %}{% include "illo.njk" %}
     <h1>{{ pages["reviews"].title | inline | safe }}</h1>
     <p class="lead">{{ pages["reviews"].lead }}</p>
   </div>

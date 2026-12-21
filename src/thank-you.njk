@@ -5,8 +5,9 @@ pageKey: thank-you
 noindex: true
 eleventyExcludeFromCollections: true
 ---
-<section class="page-head" style="padding-bottom:var(--section)">
+<section class="page-head page-head--illo" style="padding-bottom:var(--section)">
   <div class="container narrow">
+    {%- set illo = "heart-cutter" %}{%- set illoClass = "illo--head" %}{% include "illo.njk" %}
     <h1>{{ pages["thank-you"].title | inline | safe }}</h1>
     <p class="lead">{{ pages["thank-you"].lead }}</p>
     <div class="button-row" style="justify-content:center">

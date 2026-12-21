@@ -1,0 +1,83 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: services
+  size: 1
+  alias: svc
+permalink: "/{{ svc.slug }}/"
+eleventyComputed:
+  ogImage: "{{ svc.image }}"
+---
+{#- One landing page per thing Tanya bakes (src/_data/services.yml). Title and description come from svc.seo via the base layout. -#}
+<section class="page-head page-head--split service-head">
+  <div class="container">
+    <div>
+      <h1>{{ svc.title | inline | safe }}</h1>
+      <p class="lead">{{ svc.lead }}</p>
+      <div class="button-row">
+        <a class="button" href="/contact/">{{ site.cta.button }}</a>
+        <a class="button button--ghost" href="/my-bakes/">See my bakes</a>
+      </div>
+    </div>
+    <div class="page-head__media">
+      <img src="{{ svc.image }}" alt="{{ svc.imageAlt }}" sizes="(max-width: 860px) 90vw, 40vw" loading="eager">
+      {%- if svc.illustration %}{% set illo = svc.illustration %}{% set illoClass = "illo--service" %}{% include "illo.njk" %}{% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--white">
+  <div class="container">
+    <div class="section-head">
+      <h2>{{ svc.introTitle | inline | safe }}</h2>
+      <div class="lead">{{ svc.intro | md | safe }}</div>
+    </div>
+    <div class="promises">
+      {%- for o in svc.points %}
+      <div class="promise"><h3>{{ o.title }}</h3><p>{{ o.text }}</p></div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{%- if svc.photos and svc.photos.length %}
+{%- set n = svc.photos.length %}
+{%- set shown = n if n <= 3 else n - (n % 3) %}
+<section class="section">
+  <div class="container">
+    <div class="section-head"><h2>{{ svc.galleryTitle | inline | safe }}</h2></div>
+    <div class="mosaic">
+      {%- for p in svc.photos | head(shown) %}
+      <a href="/my-bakes/"><img src="{{ p.image }}" alt="{{ p.alt }}" sizes="(max-width: 640px) 50vw, 33vw"></a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+{%- if svc.faqs and svc.faqs.length %}
+<section class="section section--white">
+  <div class="container faq">
+    <div class="section-head"><h2>{{ svc.navTitle }}: <em>FAQs</em></h2></div>
+    {% if svc.faqPlaceholder %}{% include "placeholder-tag.njk" %}{% endif %}
+    {%- for f in svc.faqs %}
+    <details{% if loop.first %} open{% endif %}>
+      <summary>{{ f.q }}</summary>
+      <div class="faq__answer">{{ f.a | md | safe }}</div>
+    </details>
+    {%- endfor %}
+  </div>
+</section>
+{%- endif %}
+
+<section class="section">
+  <div class="container center">
+    <h2>More things <em>I bake</em></h2>
+    <div class="areas">
+      {%- for s in services %}{% if s.slug != svc.slug %}
+      <a class="area-link" href="/{{ s.slug }}/"><strong>{{ s.navTitle }}</strong><span>{{ s.lead | truncate(70) }}</span></a>
+      {%- endif %}{% endfor %}
+      <a class="area-link" href="/my-bakes/"><strong>My bakes</strong><span>The full gallery</span></a>
+    </div>
+  </div>
+</section>

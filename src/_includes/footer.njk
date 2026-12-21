@@ -1,12 +1,21 @@
 <section class="cta-band">
   <div class="container narrow">
-    <img class="doodle doodle--cta" src="/images/doodles/rolling-pin.svg" alt="" width="180" height="44" eleventy:ignore>
+    {%- set illo = "rolling-pin-filled" %}{% set illoClass = "illo--cta" %}{% include "illo.njk" %}
     <h2>{{ site.cta.title | inline | safe }}</h2>
-    <span class="ornament" aria-hidden="true"></span>
+
     <p>{{ site.cta.text }}</p>
     <a class="button" href="/contact/">{{ site.cta.button }}</a>
   </div>
 </section>
+{%- if journalStrip %}
+<section class="journal-strip" aria-label="Latest from the journal">
+  <div class="container post-grid post-grid--strip">
+    {%- for post in collections.post | reverse | head(3) %}
+    {% include "post-card.njk" %}
+    {%- endfor %}
+  </div>
+</section>
+{%- endif %}
 <footer class="site-footer">
   <div class="container site-footer__grid">
     <div class="site-footer__brand">
@@ -16,6 +25,7 @@
     <div>
       <h2 class="site-footer__title">Explore</h2>
       <ul>
+        {%- for s in services %}<li><a href="/{{ s.slug }}/">{{ s.navTitle }}</a></li>{% endfor %}
         {%- for item in site.nav %}<li><a href="{{ item.url }}">{{ item.text }}</a></li>{% endfor %}
         <li><a href="/contact/">Contact</a></li>
       </ul>

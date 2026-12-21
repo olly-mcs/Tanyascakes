@@ -21,6 +21,7 @@ npm run build
 | Gallery photos (My Bakes page, home page "featured") | `src/_data/bakes.yml` + photos in `src/images/bakes/` |
 | FAQs (FAQ page, with FAQ search data) | `src/_data/faqs.yml` |
 | Reviews (Reviews page; the first also shows on the home page) | `src/_data/reviews.yml` |
+| What I bake landing pages (`/wedding-cakes/`, `/dessert-tables/`, `/cupcakes-and-treats/`) | `src/_data/services.yml`, template `src/services.njk` (their FAQs are drafts for Tanya to confirm) |
 | Local landing pages (`/wedding-cakes-<slug>/`) | `src/_data/areas.yml`, template `src/areas.njk` |
 | Blog / Inspiration articles | `src/inspiration/*.md` (shared settings in `inspiration.11tydata.js`) |
 | Page layout, meta tags | `src/_includes/layouts/base.njk` |
@@ -43,7 +44,18 @@ Tanya edits the site in [Pages CMS](https://app.pagescms.org), configured in `.p
 
 ## Photos
 
-Photos are plain rectangles (in thin gold mounts on the home page). No arch, oval or other masks: the only shaped photos are the tilted three-tier cake stack on town pages.
+Photos are plain rectangles. No arch, oval or other masks: the only shaped photos are the tilted three-tier cake stack on town pages.
+The home hero is a full-width photo (`src/images/hero/`, built at 960/1600/2400px via `eleventy:widths`) with the title over it.
+
+## Illustrations
+
+Hand-drawn baking illustrations in plum line art live in `src/images/illustrations/` (transparent PNGs, `eleventy:ignore`).
+Include them with `{% set illo = "scales" %}{% set illoClass = "illo--head" %}{% include "illo.njk" %}`. Use one per page or section, beside photos rather than on top of them.
+`rolling-pin-filled.png` has a cream fill so it can cross the candy-stripe closing band. Tanya didn't want the measuring cups, so they aren't included.
+Current uses: whisk (home welcome), rolling pin (closing band), stand mixer (About), piping bag (My Bakes, Wedding cakes), sieve (Dessert tables), cupcake case (Cupcakes & treats), scales (FAQs), star cutter (Inspiration), heart cutter (Reviews, Thank you), flour (Contact), egg (404).
+
+The home page passes `journalStrip: true`, which shows the latest three posts under the closing band (in `footer.njk`).
+
 
 Images go through `@11ty/eleventy-img` at build time: every `<img>` is resized (480/960/1600px) and given WebP automatically.
 - Don't put `width`/`height` on content images: the plugin reads them as the size to produce. It adds the right ones itself.

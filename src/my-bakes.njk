@@ -3,8 +3,9 @@ layout: layouts/base.njk
 title: "My Bakes"
 pageKey: my-bakes
 ---
-<section class="page-head">
+<section class="page-head page-head--illo">
   <div class="container">
+    {%- set illo = "piping-bag" %}{%- set illoClass = "illo--head" %}{% include "illo.njk" %}
     <h1>{{ pages["my-bakes"].title | inline | safe }}</h1>
     <p class="lead">{{ pages["my-bakes"].lead }}</p>
   </div>
@@ -49,7 +50,7 @@ pageKey: my-bakes
       {% if b.review.placeholder %}{% include "placeholder-tag.njk" %}{% endif %}
       <h2 id="review-{{ loop.index }}-title">{{ b.title }}</h2>
       <p class="review-modal__date">{{ b.date }}</p>
-      <span class="ornament" aria-hidden="true"></span>
+
       <p class="stars" aria-hidden="true">★★★★★</p>
       <blockquote>{{ b.review.quote }}</blockquote>
       <cite>{{ b.review.name }} · {{ b.review.occasion }}</cite>

@@ -30,7 +30,6 @@ eleventyComputed:
   </div>
 </section>
 
-
 {%- set tp = pages.towns %}
 <section class="section section--white">
   <div class="container">
@@ -63,7 +62,7 @@ eleventyComputed:
   <div class="container">
     <div class="section-head">
       <h2>{{ tp.stepsTitle | inline | safe }}</h2>
-      <span class="ornament" aria-hidden="true"></span>
+
     </div>
     <div class="promises">
       {%- for o in tp.steps %}

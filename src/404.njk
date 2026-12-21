@@ -6,9 +6,9 @@ permalink: /404.html
 noindex: true
 eleventyExcludeFromCollections: true
 ---
-<section class="page-head" style="padding-bottom:var(--section)">
+<section class="page-head page-head--illo" style="padding-bottom:var(--section)">
   <div class="container narrow">
-    <img class="doodle doodle--404" src="/images/doodles/rolling-pin.svg" alt="" width="180" height="44" eleventy:ignore>
+    {%- set illo = "egg" %}{%- set illoClass = "illo--head" %}{% include "illo.njk" %}
     <h1>{{ pages["not-found"].title | inline | safe }}</h1>
     <p class="lead">{{ pages["not-found"].lead }}</p>
     <div class="button-row" style="justify-content:center"><a class="button" href="/">Back to the home page</a></div>

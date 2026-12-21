@@ -3,8 +3,9 @@ layout: layouts/base.njk
 title: "Wedding Cake Inspiration & Advice"
 pageKey: inspiration
 ---
-<section class="page-head">
+<section class="page-head page-head--illo">
   <div class="container">
+    {%- set illo = "star-cutter" %}{%- set illoClass = "illo--head" %}{% include "illo.njk" %}
     <h1>{{ pages["inspiration"].title | inline | safe }}</h1>
     <p class="lead">{{ pages["inspiration"].lead }}</p>
   </div>

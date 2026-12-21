@@ -10,14 +10,9 @@ hero:
   lead: "Classic tiers, cupcakes a plenty or a full dessert buffet. Every bake is made from scratch and decorated by hand in Blandford, Dorset, with vegan and allergen-friendly options so every guest can enjoy a sweet treat."
   button: "Let's talk cake"
   secondButton: "See my bakes"
-  ribbon: "Handmade in Dorset since 2020"
-  photos:
-    - image: /images/bakes/heart-lambeth-wedding-cake.jpg
-      alt: Heart-shaped vintage Lambeth cake with ruffled buttercream piping and gold initials
-    - image: /images/bakes/four-tier-wedding-cake.jpg
-      alt: Four-tier white wedding cake decorated with piped pearls
-    - image: /images/bakes/semi-naked-wedding-cake.jpg
-      alt: Semi-naked wedding cake dressed with fresh flowers
+  image: /images/hero/semi-naked-wedding-cake-wide.jpg
+  alt: Semi-naked wedding cake dressed with fresh flowers and greenery
+  credit: onethousandwords
 welcome:
   image: /images/about/tanya-portrait.jpg
   alt: Tanya arranging bakes on a wedding dessert table
@@ -30,32 +25,24 @@ welcome:
   link: More about me
 treats:
   title: Sweet things for your special day
+  linkText: Find out more
   lead: "From semi-naked rustic cakes to vintage Lambeth cakes, from chocolate cupcakes to NYC-style cookies, there's a wide variety to choose from."
   items:
     - title: Wedding cakes
       text: Classic tiers, semi-naked and rustic, or vintage Lambeth piping. Buttercream cakes designed around you and your day.
-      image: /images/bakes/lavender-marble-wedding-cake.jpg
-      alt: Tall lavender marbled wedding cake on a log slice
-      link: /my-bakes/
+      image: /images/bakes/lavender-wedding-cake-table.jpg
+      alt: Tall lavender marbled wedding cake with a Happily Ever After topper on a log slice
+      link: /wedding-cakes/
     - title: Dessert tables
       text: Brownies, cookies, cakesicles and more, laid out as a relaxed dessert buffet for your guests to help themselves.
       image: /images/bakes/love-and-cake-dessert-table.jpg
       alt: Wedding dessert table with brownies and a small tiered cake
-      link: /my-bakes/
+      link: /dessert-tables/
     - title: Cupcakes & treats
       text: Cupcakes a plenty, in your colours and flavours. Perfect on their own, or alongside a smaller cutting cake.
       image: /images/bakes/baileys-wedding-cupcakes.jpg
       alt: Baileys cupcakes with purple buttercream and gold hearts
-      link: /my-bakes/
-menu:
-  title: "Your wedding, your cake"
-  text: "No set menu and no standard fee. Just the desserts you'd love."
-  items:
-    - Have the semi-naked rustic cake
-    - Go full vintage with a Lambeth cake
-    - Swap the tiers for a dessert buffet
-    - Make sure every guest gets a slice
-  button: Start your order
+      link: /cupcakes-and-treats/
 values:
   title: "Bespoke, inclusive and delicious"
   items:
@@ -73,8 +60,3 @@ gallery:
   button: See all my bakes
 review:
   link: Read more reviews
-areas:
-  title: Delivering across Dorset and beyond
-  text: "I'm based in Blandford and deliver to weddings across Dorset, Hampshire and parts of Wiltshire and Somerset. Delivery is priced by distance."
-journal:
-  title: From the journal

@@ -112,7 +112,7 @@ p { margin: 0 0 1.1em; }
 .text-link { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid var(--gold); padding-bottom: 0.2em; }
 .link-button { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
 
-/* Placeholder marker on lorem ipsum copy (switch off in src/_data/site.js) */
+/* Placeholder marker on lorem ipsum copy (switch off in Site settings) */
 .placeholder-tag {
   display: inline-block;
   font-family: var(--sans);
@@ -156,37 +156,13 @@ p { margin: 0 0 1.1em; }
   .site-nav .button { margin-top: 1rem; }
 }
 
-/* ---------- Hero (home) ---------- */
-.hero { padding-block: clamp(3rem, 7vw, 6rem) var(--section); overflow: hidden; }
-.hero__grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(2rem, 6vw, 5.5rem); align-items: center; }
-.hero h1 { font-size: var(--fs-display); line-height: 1.02; }
-.hero__media { position: relative; }
-.hero__media img { width: 100%; aspect-ratio: 4 / 5.2; object-fit: cover; border-radius: var(--arch); }
-.hero__media::before { content: ""; position: absolute; inset: -14px -14px 14px 14px; border: 1px solid var(--gold); border-radius: var(--arch); z-index: -1; }
-.hero__badge {
-  position: absolute; left: -2.25rem; bottom: 2.5rem;
-  width: 8.5rem; height: 8.5rem; border-radius: 50%;
-  display: grid; place-items: center; text-align: center;
-  background: var(--plum); color: var(--white);
-  font-family: var(--serif); font-style: italic; font-weight: 300; font-size: 1.05rem; line-height: 1.2;
-  box-shadow: 0 10px 30px rgba(63, 20, 84, 0.25);
-  padding: 1rem;
-}
-.hero__badge span { display: block; font-family: var(--sans); font-style: normal; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-top: 0.35rem; }
-@media (max-width: 860px) {
-  .hero__grid { grid-template-columns: 1fr; }
-  .hero__media { max-width: 460px; margin-inline: auto; width: 88%; }
-  .hero__badge { left: -1.25rem; width: 7rem; height: 7rem; font-size: 1rem; }
-}
-
-
 /* ---------- Page header (inner pages) ---------- */
 .page-head { padding-block: clamp(3.5rem, 8vw, 6.5rem) clamp(2.5rem, 5vw, 4rem); text-align: center; }
 .page-head .lead { max-width: var(--measure); margin-inline: auto; }
 .page-head--split { text-align: left; }
 .page-head--split .container { display: grid; grid-template-columns: 1fr 0.8fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
 .page-head--split .lead { margin-inline: 0; }
-.page-head--split img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--arch); }
+.page-head--split img:not(.illo) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--arch); }
 @media (max-width: 860px) {
   .page-head--split .container { grid-template-columns: 1fr; }
   .page-head--split .page-head__media { max-width: 420px; }
@@ -223,7 +199,7 @@ p { margin: 0 0 1.1em; }
 
 /* ---------- Promises ---------- */
 .promises { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); text-align: center; }
-.promise::before { content: ""; display: block; width: 110px; height: 16px; margin: 0 auto 1rem; background: url("/images/ornament.svg") center / contain no-repeat; }
+.promise::before { content: ""; display: block; width: 40px; height: 2px; margin: 0 auto 1.25rem; background: var(--gold); }
 .promise p { color: var(--muted); max-width: 340px; margin-inline: auto; }
 @media (max-width: 860px) { .promises { grid-template-columns: 1fr; } }
 
@@ -241,7 +217,7 @@ p { margin: 0 0 1.1em; }
 .quote cite { display: block; margin-top: 1.5rem; font-style: normal; font-size: var(--fs-eyebrow); letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
 
 /* ---------- Areas ---------- */
-.areas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 2.5rem; }
+.areas { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 2.5rem; }
 .area-link { display: block; padding: 1.5rem 1.25rem; text-align: center; text-decoration: none; border: 1px solid var(--line); background: var(--white); border-radius: var(--radius); transition: border-color 0.2s, transform 0.2s; }
 .area-link:hover { border-color: var(--gold); transform: translateY(-2px); }
 .area-link strong { display: block; font-family: var(--serif); font-size: 1.4rem; font-weight: 300; color: var(--plum-dark); }
@@ -355,7 +331,7 @@ p { margin: 0 0 1.1em; }
 /* ---------- CTA band + footer ---------- */
 .cta-band { position: relative; text-align: center; padding-block: calc(var(--section) + var(--scallop)) var(--section); background: repeating-linear-gradient(90deg, var(--stripe) 0 calc(var(--scallop) * 2), var(--white) calc(var(--scallop) * 2) calc(var(--scallop) * 4)); }
 .cta-band::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: var(--scallop); background: radial-gradient(circle at 50% 0, var(--cream) calc(var(--scallop) - 0.5px), transparent var(--scallop)) 0 0 / calc(var(--scallop) * 2) var(--scallop) repeat-x; }
-.cta-band .container { margin-inline: auto; background: var(--cream); padding: clamp(2.5rem, 6vw, 4rem) clamp(1.5rem, 5vw, 4rem); border: 1px solid var(--gold); outline: 1px solid var(--gold); outline-offset: -10px; border-radius: 6px; box-shadow: 0 20px 50px rgba(47, 36, 51, 0.12); }
+.cta-band .container { margin-inline: auto; background: var(--cream); padding: clamp(2.5rem, 6vw, 4rem) clamp(1.5rem, 5vw, 4rem); border: 1px solid var(--gold); outline: 1px solid var(--gold); outline-offset: -8px; box-shadow: 0 20px 50px rgba(47, 36, 51, 0.12); }
 .cta-band h2 { font-size: var(--fs-h1); }
 .cta-band p { color: var(--muted); }
 .site-footer { background: var(--plum-dark); color: #d9c9de; font-size: 0.95rem; padding-top: clamp(3.5rem, 7vw, 5rem); }
@@ -387,80 +363,27 @@ p { margin: 0 0 1.1em; }
 }
 
 /* =====================================================================
-   Vintage patisserie (Lambeth-inspired) pieces
-   Awning stripes, scalloped edges, oval cameo frames with piped-pearl
-   rings, ribbons, doily cards and a vintage menu card.
+   Patisserie pieces: candy-stripe closing band with a scalloped edge,
+   medallion badges, treat cards and the photo grid.
    ===================================================================== */
 :root {
-  --stripe: #f1d6db;      /* awning pink */
+  --stripe: #f1d6db;      /* candy-stripe pink */
   --mint: #dcefe9;        /* pastel mint, from Tanya's original Wix palette */
   --mint-deep: #a9d7cb;
   --scallop: 22px;        /* scallop radius */
 }
 
-/* Piped swag divider under headings */
-.ornament { display: block; width: 180px; height: 26px; margin: 0.25rem auto 1.5rem; background: url("/images/ornament.svg") center / contain no-repeat; }
-.section-head .ornament { margin-bottom: 1.25rem; }
-
-/* Striped awning with a scalloped edge, under the header */
-.awning { position: relative; height: 54px; background: repeating-linear-gradient(90deg, var(--stripe) 0 calc(var(--scallop) * 2), var(--white) calc(var(--scallop) * 2) calc(var(--scallop) * 4)); }
-.awning::after {
-  content: ""; position: absolute; left: 0; right: 0; top: 100%; height: var(--scallop);
-  background:
-    radial-gradient(circle at 50% 0, var(--stripe) calc(var(--scallop) - 0.5px), transparent var(--scallop)) 0 0 / calc(var(--scallop) * 4) var(--scallop) repeat-x,
-    radial-gradient(circle at 50% 0, var(--white) calc(var(--scallop) - 0.5px), transparent var(--scallop)) calc(var(--scallop) * 2) 0 / calc(var(--scallop) * 4) var(--scallop) repeat-x;
-  filter: drop-shadow(0 3px 2px rgba(97, 32, 128, 0.08));
-}
-
-/* Centred hero */
-.vhero { padding-top: clamp(4rem, 8vw, 6.5rem); padding-bottom: var(--section); }
-.vhero__title { font-size: var(--fs-display); line-height: 1.04; margin-bottom: 0.75rem; }
-.vhero__title, .vhero h1 em { color: var(--plum-dark); }
-.vhero__lead { max-width: 640px; margin-inline: auto; }
-
-/* Three hero photos in thin gold mounts (plain rectangles, no masks) */
-.cameos { display: grid; grid-template-columns: 1fr 1.35fr 1fr; align-items: center; gap: clamp(1rem, 4vw, 3.5rem); margin-top: clamp(3rem, 6vw, 4.5rem); }
-.cameo { position: relative; margin: 0; padding: 10px; border: 1px solid var(--gold); background: var(--white); box-shadow: 0 18px 40px rgba(47, 36, 51, 0.1); }
-.cameo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
-.cameo--side { transform: translateY(18%); }
-.cameo--main .ribbon { position: absolute; left: 50%; bottom: -1.1rem; transform: translateX(-50%); white-space: nowrap; }
-
-/* Ribbon banner with notched ends */
-.ribbon {
-  display: inline-block; background: var(--plum); color: var(--white);
-  font-family: var(--serif); font-style: italic; font-weight: 300; font-size: clamp(0.95rem, 1.3vw, 1.15rem);
-  padding: 0.55rem 2.4rem;
-  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 50%, 100% 100%, 0 100%, 14px 50%);
-  box-shadow: 0 6px 14px rgba(63, 20, 84, 0.2);
-}
-
-/* Doily background (soft lace dots) */
-.section--doily { background-color: var(--white); background-image: radial-gradient(circle, rgba(227, 173, 28, 0.16) 1.4px, transparent 1.8px); background-size: 22px 22px; }
-.section--doily .narrow { background: var(--white); padding: clamp(2rem, 5vw, 3.5rem); box-shadow: 0 0 0 1px var(--line), 0 0 0 10px var(--white), 0 0 0 11px var(--gold); }
-.portrait-frame { width: 240px; margin: 0 auto 1.75rem; padding: 8px; border: 1px solid var(--gold); background: var(--white); position: relative; }
-.portrait-frame img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; }
-
-/* What I bake: photos in thin gold mounts */
-.treats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); text-align: center; }
-.treat { text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center; }
-.treat__frame { display: block; width: 82%; padding: 10px; border: 1px solid var(--gold); margin-bottom: 1.5rem; background: var(--white); transition: transform 0.4s ease; }
-.treat:hover .treat__frame { transform: translateY(-4px); }
-.treat__frame img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
-.treat p { color: var(--muted); max-width: 320px; }
-@media (max-width: 860px) { .treats { grid-template-columns: 1fr; max-width: 420px; margin-inline: auto; } }
-
-/* Candy-stripe section with a vintage menu card */
-.section--candy { background: repeating-linear-gradient(135deg, var(--mint) 0 26px, #eaf6f2 26px 52px); }
-.menu-card {
-  max-width: 640px; margin-inline: auto; text-align: center;
-  background: var(--cream); padding: clamp(2.5rem, 6vw, 4rem) clamp(1.5rem, 5vw, 4rem);
-  border: 1px solid var(--gold); outline: 1px solid var(--gold); outline-offset: -10px;
-  border-radius: 6px; box-shadow: 0 20px 50px rgba(47, 36, 51, 0.12);
-}
-.menu-card__sub { color: var(--muted); font-style: italic; }
-.menu-card__list { list-style: none; padding: 0; margin: 2rem 0 2.25rem; font-family: var(--serif); font-weight: 300; font-size: clamp(1.25rem, 2.2vw, 1.6rem); color: var(--plum-dark); }
-.menu-card__list li { padding: 0.55rem 0; }
-.menu-card__list li + li::before { content: ""; display: block; width: 90px; height: 14px; margin: 0 auto 0.6rem; background: url("/images/ornament.svg") center / contain no-repeat; opacity: 0.8; }
+/* What I bake: cards linking to the landing pages */
+.treats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+.treat { text-decoration: none; color: inherit; display: flex; flex-direction: column; }
+.treat__frame { display: block; overflow: hidden; margin-bottom: 1.5rem; }
+.treat__frame img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 50%; transition: transform 0.7s ease; }
+.treat:hover .treat__frame img { transform: scale(1.04); }
+.treat h3 { margin-bottom: 0.4rem; }
+.treat p { color: var(--muted); margin-bottom: 1rem; }
+.treat__more { margin-top: auto; align-self: flex-start; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--plum); border-bottom: 1px solid var(--gold); padding-bottom: 0.2em; }
+.treat:hover .treat__more { color: var(--plum-dark); }
+@media (max-width: 860px) { .treats { grid-template-columns: 1fr; max-width: 460px; margin-inline: auto; } }
 
 /* Medallions (scalloped badges) */
 .medallions { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); text-align: center; }
@@ -482,9 +405,9 @@ p { margin: 0 0 1.1em; }
   background: radial-gradient(circle at 50% 100%, var(--blush) calc(var(--scallop) - 0.5px), transparent var(--scallop)) 0 0 / calc(var(--scallop) * 2) var(--scallop) repeat-x;
 }
 
-/* Photo vitrine: a simple grid of mounted photos */
-.vitrine { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1rem, 3vw, 2.25rem); align-items: center; }
-.vitrine__item { display: block; padding: 8px; background: var(--white); border: 1px solid var(--gold); }
+/* Photo grid on the home page */
+.vitrine { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(0.5rem, 1.5vw, 1rem); }
+.vitrine__item { display: block; }
 .vitrine__item img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: transform 0.6s ease; }
 .vitrine__item { overflow: hidden; }
 .vitrine__item:hover img { transform: scale(1.04); }
@@ -494,36 +417,14 @@ p { margin: 0 0 1.1em; }
 .doily-card {
   position: relative; max-width: 760px; margin-inline: auto; text-align: center;
   padding: clamp(2.5rem, 6vw, 4rem) clamp(1.5rem, 6vw, 4.5rem);
-  background: var(--white);
-  border: 1px solid var(--gold);
+  background: transparent;
+  border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold);
 }
-.doily-card::before { content: ""; position: absolute; inset: 10px; border: 1px solid var(--gold); pointer-events: none; }
 .doily-card blockquote { margin: 0; font-family: var(--serif); font-weight: 300; font-size: clamp(1.3rem, 2.3vw, 1.75rem); line-height: 1.45; color: var(--plum-dark); }
 .doily-card cite { display: block; margin-top: 1.25rem; font-style: normal; font-size: var(--fs-small); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 
-/* Mint section with cake-box labels for towns */
-.section--mint { background: var(--mint); }
-.labels { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; }
-.label-tag {
-  display: grid; place-items: center; align-content: center; width: 210px; height: 128px; text-decoration: none;
-  background: var(--cream); border-radius: 50%; border: 1px solid var(--gold);
-  outline: 1px dashed var(--gold); outline-offset: -9px;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-.label-tag:hover { transform: rotate(-2deg) translateY(-3px); box-shadow: 0 10px 24px rgba(47, 36, 51, 0.12); }
-.label-tag strong { font-family: var(--serif); font-weight: 300; font-size: 1.5rem; color: var(--plum-dark); line-height: 1.1; }
-.label-tag span { font-size: var(--fs-small); font-style: italic; color: var(--muted); }
-
 /* Journal cards */
 .post-grid--vintage .post-card { text-align: center; align-items: center; }
-
-@media (max-width: 760px) {
-  .cameos { grid-template-columns: 1fr 1.5fr 1fr; gap: 0.6rem; }
-  .cameo { padding: 5px; }
-  .cameo--main .ribbon { font-size: 0.8rem; padding: 0.4rem 1.4rem; }
-  .awning { height: 36px; }
-  .section--doily .narrow { width: min(100% - 2 * var(--gap) - 24px, var(--measure)); }
-}
 
 /* My Bakes: caption overlay on the bottom third, shown on hover (always shown on touch screens) */
 .gallery__item { position: relative; }
@@ -559,18 +460,6 @@ p { margin: 0 0 1.1em; }
 .review-modal cite { font-style: normal; font-size: var(--fs-small); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .review-modal__close { position: absolute; top: 0.6rem; right: 0.6rem; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--white); color: var(--plum-dark); font-size: 1.4rem; cursor: pointer; z-index: 1; }
 @media (max-width: 700px) { .review-modal__grid { grid-template-columns: 1fr; } .review-modal__grid img { aspect-ratio: 3 / 2; height: auto; } }
-
-/* Hand-drawn doodles (whisk and rolling pin, echoing the logo). Decorative only: use sparingly. */
-.doodle { display: block; height: auto; pointer-events: none; user-select: none; }
-.section--doily .narrow { position: relative; }
-.doodle--welcome { position: absolute; top: 2.5rem; right: -2.75rem; width: 150px; transform: rotate(-32deg); }
-.cta-band .container { position: relative; }
-.doodle--cta { position: absolute; top: -2.55rem; left: 50%; width: 170px; transform: translateX(-50%) rotate(-4deg); }
-.doodle--contact { width: 130px; margin: 0 0 1rem; transform: rotate(-12deg); }
-.doodle--404 { width: 190px; margin: 0 auto 1.5rem; transform: rotate(-8deg); }
-@media (max-width: 760px) {
-  .doodle--welcome { width: 96px; top: 1rem; right: -0.75rem; }
-}
 
 /* =====================================================================
    Buttons: squared off, with an inset single-pixel gold line and a
@@ -622,3 +511,62 @@ p { margin: 0 0 1.1em; }
 @keyframes stand-in { from { opacity: 0; transform: scaleX(0.4); } to { opacity: 1; transform: none; } }
 @media (max-width: 860px) { .cake-stack { max-width: 460px; margin: 1rem auto 0; width: 100%; } }
 .page-head { overflow-x: clip; }
+
+/* =====================================================================
+   Modern refresh: full-width photo hero, colour-block sections,
+   hand-drawn baking illustrations, journal strip under the closing band
+   ===================================================================== */
+:root { --lilac: #efe6f3; }
+.section--lilac { background: var(--lilac); }
+
+/* Full-width hero photo with the title over it */
+.hero-full { position: relative; min-height: min(86vh, 820px); display: flex; align-items: flex-end; overflow: hidden; color: var(--white); background: var(--plum-dark); }
+.hero-full picture, .hero-full__img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-full__img, .hero-full picture img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+.hero-full::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(36, 12, 48, 0.78) 0%, rgba(36, 12, 48, 0.45) 45%, rgba(36, 12, 48, 0) 75%), linear-gradient(0deg, rgba(36, 12, 48, 0.5), rgba(36, 12, 48, 0) 45%); }
+.hero-full__content { position: relative; z-index: 1; padding-block: clamp(6rem, 14vw, 9rem) clamp(3.5rem, 8vw, 6rem); }
+.hero-full h1 { color: var(--white); font-size: clamp(2.75rem, 6.4vw, 5.5rem); line-height: 1; max-width: 14ch; margin-bottom: 1.25rem; }
+.hero-full .lead { color: rgba(255, 255, 255, 0.9); max-width: 34rem; }
+.hero-full__credit { position: absolute; right: var(--gap); bottom: 0.75rem; z-index: 1; margin: 0; font-size: 0.72rem; letter-spacing: 0.06em; color: rgba(255, 255, 255, 0.7); }
+@media (max-width: 760px) {
+  .hero-full { min-height: 88vh; }
+  .hero-full__img, .hero-full picture img { object-position: 58% 50%; }
+  .hero-full::after { background: linear-gradient(0deg, rgba(36, 12, 48, 0.85) 0%, rgba(36, 12, 48, 0.55) 55%, rgba(36, 12, 48, 0.15) 100%); }
+}
+
+/* "Hello, I'm Tanya": photo and text side by side on lilac */
+.welcome__grid { display: grid; grid-template-columns: 0.9fr 1fr; gap: clamp(2.5rem, 7vw, 6.5rem); align-items: center; }
+.welcome__media { position: relative; }
+.welcome__media img:not(.illo) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; }
+.welcome__text h2 { font-size: var(--fs-h1); }
+.welcome__text .signature { margin-top: 0.5rem; }
+@media (max-width: 860px) { .welcome__grid { grid-template-columns: 1fr; } .welcome__media { max-width: 460px; } }
+
+/* Hand-drawn illustrations (src/images/illustrations). Decorative: one per page or section. */
+.illo { display: block; height: auto; pointer-events: none; user-select: none; }
+.illo--welcome { position: absolute; right: -3.5rem; bottom: -2.5rem; width: clamp(130px, 15vw, 190px); transform: rotate(-18deg); }
+.illo--service { position: absolute; right: calc(100% + 1rem); bottom: 0; width: clamp(110px, 11vw, 150px); transform: rotate(-10deg); }
+.page-head__media, .service-head .page-head__media { position: relative; }
+.page-head--illo, .welcome, .page-head--split { position: relative; overflow-x: clip; }
+.page-head--illo .container { position: relative; }
+.illo--head { position: absolute; right: 0; top: 50%; width: clamp(120px, 12vw, 165px); transform: translateY(-50%) rotate(8deg); }
+@media (max-width: 860px) {
+  .illo--service { position: static; width: 96px; margin: 1.25rem 0 0 auto; transform: rotate(-8deg); }
+}
+@media (max-width: 960px) {
+  .illo--head { position: static; transform: rotate(6deg); width: 96px; margin: 0 auto 1rem; }
+}
+@media (max-width: 760px) {
+  .illo--welcome { right: 0; bottom: -2rem; width: 110px; }
+
+}
+
+/* Closing band: candy stripes, with the rolling pin crossing the top edge of the card */
+.cta-band .container { position: relative; padding-top: clamp(4rem, 8vw, 5rem); }
+.illo--cta { position: absolute; top: 0; left: 50%; width: clamp(170px, 20vw, 230px); transform: translate(-50%, -55%) rotate(-6deg); filter: drop-shadow(0 6px 8px rgba(47, 36, 51, 0.12)); }
+
+/* Journal strip under the closing band (home page) */
+.journal-strip { background: var(--white); padding-block: clamp(3rem, 6vw, 4.5rem); border-bottom: 1px solid var(--line); }
+.post-grid--strip .post-card__media img { aspect-ratio: 3 / 2; }
+.post-grid--strip .post-card h3 { font-size: 1.25rem; }
+.post-grid--strip .post-card p:not(.post-meta) { display: none; }

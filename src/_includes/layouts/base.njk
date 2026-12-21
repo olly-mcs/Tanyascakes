@@ -5,7 +5,7 @@
   <script>document.documentElement.classList.add("js")</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {#- Pages with "pageKey" take their search engine title and description from src/_data/pages/<pageKey>.yml (Pages CMS). #}
-  {%- set seo = pages[pageKey].seo if pageKey and pages[pageKey] else {} %}
+  {%- set seo = pages[pageKey].seo if pageKey and pages[pageKey] else (svc.seo if svc else {}) %}
   {%- set description = seo.description or description %}
   {%- set pageTitle = seo.title or ((title + " | " + site.name) if title and not fullTitle else (fullTitle or site.name)) %}
   {%- set pageUrl = site.url + page.url %}
