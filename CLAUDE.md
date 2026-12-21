@@ -2,6 +2,7 @@
 
 Bespoke wedding cake maker in Blandford, Dorset (Tanya). Moving from Wix to Netlify. A Studio DT1 build (Starter plan).
 Brand words: vintage, inclusive, bespoke. Colours come from the logo: plum `#612080` and gold `#e3ad1c`, on cream and blush.
+Fonts: Fraunces (light, headings) + Nunito Sans (body), self-hosted in `src/fonts/`. Chosen to differ from studiodt1.co.uk (Cormorant Garamond + Jost + Allison): don't use those here.
 
 Built with [Eleventy](https://www.11ty.dev/). Netlify runs `npm run build` and publishes `_site/` (see `netlify.toml`).
 
