@@ -1,0 +1,80 @@
+# Home page copy and photos. Edited in Pages CMS under "Pages > Home".
+# In titles, wrap a word in *stars* to make it italic.
+seo:
+  title: "Wedding Cakes Dorset | Bespoke Buttercream Cakes | Tanya's Patisserie"
+  description: "Bespoke wedding cakes, cupcakes and dessert tables baked from scratch in Blandford, Dorset. Vintage, rustic and allergen-friendly bakes across Dorset, Hampshire, Wiltshire and Somerset."
+hero:
+  title: |-
+    Wedding cakes,
+    baked with love
+  lead: "Classic tiers, cupcakes a plenty or a full dessert buffet. Every bake is made from scratch and decorated by hand in Blandford, Dorset, with vegan and allergen-friendly options so every guest can enjoy a sweet treat."
+  button: "Let's talk cake"
+  secondButton: "See my bakes"
+  ribbon: "Handmade in Dorset since 2020"
+  photos:
+    - image: /images/bakes/heart-lambeth-wedding-cake.jpg
+      alt: Heart-shaped vintage Lambeth cake with ruffled buttercream piping and gold initials
+    - image: /images/bakes/four-tier-wedding-cake.jpg
+      alt: Four-tier white wedding cake decorated with piped pearls
+    - image: /images/bakes/semi-naked-wedding-cake.jpg
+      alt: Semi-naked wedding cake dressed with fresh flowers
+welcome:
+  image: /images/about/tanya-portrait.jpg
+  alt: Tanya arranging bakes on a wedding dessert table
+  title: "Hello, I'm Tanya"
+  text: |-
+    I've loved baking ever since my grandma let me help with our family Christmas cookies, even if more flour went on the floor than in the bowl. What started as treats for friends became postal boxes in 2020, and then Tanya's Patisserie.
+
+    Now I bake sweet treats for all sorts of occasions, cater for weddings, and still send deliciousness through the post. As someone with food allergies myself, I make sure anyone with allergies and dietary needs can enjoy tasty treats too.
+  signature: "Tanya x"
+  link: More about me
+treats:
+  title: Sweet things for your special day
+  lead: "From semi-naked rustic cakes to vintage Lambeth cakes, from chocolate cupcakes to NYC-style cookies, there's a wide variety to choose from."
+  items:
+    - title: Wedding cakes
+      text: Classic tiers, semi-naked and rustic, or vintage Lambeth piping. Buttercream cakes designed around you and your day.
+      image: /images/bakes/lavender-marble-wedding-cake.jpg
+      alt: Tall lavender marbled wedding cake on a log slice
+      link: /my-bakes/
+    - title: Dessert tables
+      text: Brownies, cookies, cakesicles and more, laid out as a relaxed dessert buffet for your guests to help themselves.
+      image: /images/bakes/love-and-cake-dessert-table.jpg
+      alt: Wedding dessert table with brownies and a small tiered cake
+      link: /my-bakes/
+    - title: Cupcakes & treats
+      text: Cupcakes a plenty, in your colours and flavours. Perfect on their own, or alongside a smaller cutting cake.
+      image: /images/bakes/baileys-wedding-cupcakes.jpg
+      alt: Baileys cupcakes with purple buttercream and gold hearts
+      link: /my-bakes/
+menu:
+  title: "Your wedding, your cake"
+  text: "No set menu and no standard fee. Just the desserts you'd love."
+  items:
+    - Have the semi-naked rustic cake
+    - Go full vintage with a Lambeth cake
+    - Swap the tiers for a dessert buffet
+    - Make sure every guest gets a slice
+  button: Start your order
+values:
+  title: "Bespoke, inclusive and delicious"
+  items:
+    - badge: Taste
+      title: Taste comes first
+      text: A cake should look beautiful, but it has to taste wonderful too. Every bake is made from scratch, and flavour is always my highest priority.
+    - badge: For all
+      title: "Everyone's invited"
+      text: Vegan, gluten free, nut free and more. Allergen-friendly bakes mean all your guests can be included and enjoy a sweet treat.
+    - badge: Bespoke
+      title: Priced for you
+      text: All my bakes are custom-priced, so you pay for your desserts rather than a standard fee. No budget is too small to talk about.
+gallery:
+  title: From my kitchen
+  button: See all my bakes
+review:
+  link: Read more reviews
+areas:
+  title: Delivering across Dorset and beyond
+  text: "I'm based in Blandford and deliver to weddings across Dorset, Hampshire and parts of Wiltshire and Somerset. Delivery is priced by distance."
+journal:
+  title: From the journal

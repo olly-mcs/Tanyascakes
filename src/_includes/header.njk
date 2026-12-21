@@ -12,7 +12,7 @@
         {%- for item in site.nav %}
         <li><a href="{{ item.url }}"{% if page.url == item.url or (item.url != "/" and page.url.startsWith(item.url)) %} aria-current="page"{% endif %}>{{ item.text }}</a></li>
         {%- endfor %}
-        <li><a class="button button--small" href="/contact/">Enquire</a></li>
+        <li><a class="button button--small" href="/contact/">{{ site.headerButton }}</a></li>
       </ul>
     </nav>
   </div>

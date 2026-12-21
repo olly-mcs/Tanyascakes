@@ -1,7 +1,7 @@
 {#- Cookie banner. The site sets no tracking cookies today; optional scripts (e.g. analytics)
     should only load after consent. See "Cookies" in CLAUDE.md. -#}
 <div class="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie preferences" hidden>
-  <p>I use a few cookies to see how the site is used, so I can make it better. Is that OK? <a href="/privacy-policy/#cookies">Read more</a>.</p>
+  <p>{{ site.cookieBanner }} <a href="/privacy-policy/#cookies">Read more</a>.</p>
   <div class="cookie-banner__actions">
     <button type="button" class="button button--small button--ghost" data-cookie-choice="declined">No thanks</button>
     <button type="button" class="button button--small" data-cookie-choice="accepted">Accept</button>

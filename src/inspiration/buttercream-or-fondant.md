@@ -3,7 +3,7 @@ title: "Buttercream or fondant: which is right for your wedding cake?"
 description: "The pros and cons of buttercream and fondant finishes, and why I love a buttercream wedding cake."
 category: "Advice"
 date: 2026-11-20
-image: purple-heart-lambeth-cake.jpg
+image: /images/bakes/purple-heart-lambeth-cake.jpg
 imageAlt: "Lilac heart-shaped cake with cream ruffled Lambeth piping"
 placeholder: true
 ---

@@ -3,7 +3,7 @@ title: "Real wedding: a vintage Lambeth heart cake"
 description: "A romantic heart-shaped Lambeth cake with ruffles and pearls for an intimate summer wedding."
 category: "Real weddings"
 date: 2026-10-15
-image: just-married-heart-cake.jpg
+image: /images/bakes/just-married-heart-cake.jpg
 imageAlt: "Ivory heart-shaped Lambeth cake piped with Just Married"
 placeholder: true
 ---

@@ -4,30 +4,30 @@
 - quote: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua, ut enim ad minim veniam.
   name: Couple name
   occasion: Wedding cake
-  image: just-married-heart-cake.jpg
+  image: /images/bakes/just-married-heart-cake.jpg
   placeholder: true
 - quote: Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.
   name: Couple name
   occasion: Wedding dessert table
-  image: rustic-wedding-dessert-table.jpg
+  image: /images/bakes/rustic-wedding-dessert-table.jpg
   placeholder: true
 - quote: Sunt in culpa qui officia deserunt mollit anim id est laborum. Curabitur pretium tincidunt lacus, nulla gravida orci a odio.
   name: Client name
   occasion: Vegan birthday cake
-  image: pink-heart-birthday-cake.jpg
+  image: /images/bakes/pink-heart-birthday-cake.jpg
   placeholder: true
 - quote: Nullam varius, turpis et commodo pharetra, est eros bibendum elit, nec luctus magna felis sollicitudin mauris. Integer in mauris eu nibh euismod gravida.
   name: Client name
   occasion: Gluten-free cupcakes
-  image: baileys-wedding-cupcakes.jpg
+  image: /images/bakes/baileys-wedding-cupcakes.jpg
   placeholder: true
 - quote: Praesent dapibus, neque id cursus faucibus, tortor neque egestas augue, eu vulputate magna eros eu erat. Aliquam erat volutpat.
   name: Couple name
   occasion: Wedding cupcakes
-  image: vanilla-wedding-cupcakes.jpg
+  image: /images/bakes/vanilla-wedding-cupcakes.jpg
   placeholder: true
 - quote: Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae. Fusce id purus, ut varius tincidunt libero.
   name: Client name
   occasion: Postal treat box
-  image: treat-postal-box.jpg
+  image: /images/bakes/treat-postal-box.jpg
   placeholder: true

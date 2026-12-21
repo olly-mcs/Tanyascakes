@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
 title: "Page Not Found"
-description: "Sorry, that page couldn't be found."
+pageKey: not-found
 permalink: /404.html
 noindex: true
 eleventyExcludeFromCollections: true
@@ -9,8 +9,8 @@ eleventyExcludeFromCollections: true
 <section class="page-head" style="padding-bottom:var(--section)">
   <div class="container narrow">
     <img class="doodle doodle--404" src="/images/doodles/rolling-pin.svg" alt="" width="180" height="44" eleventy:ignore>
-    <h1>This page has <em>crumbled</em></h1>
-    <p class="lead">Sorry, I couldn't find that page. It may have moved when the site was rebuilt.</p>
+    <h1>{{ pages["not-found"].title | inline | safe }}</h1>
+    <p class="lead">{{ pages["not-found"].lead }}</p>
     <div class="button-row" style="justify-content:center"><a class="button" href="/">Back to the home page</a></div>
   </div>
 </section>

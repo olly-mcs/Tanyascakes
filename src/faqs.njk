@@ -1,13 +1,13 @@
 ---
 layout: layouts/base.njk
 title: "FAQs"
-description: "Answers to common questions about ordering wedding cakes, cupcakes and allergen-friendly bakes from Tanya's Patisserie in Blandford, Dorset."
+pageKey: faqs
 faqSchema: true
 ---
 <section class="page-head">
   <div class="container">
-    <h1>Frequently asked <em>questions</em></h1>
-    <p class="lead">Everything you might want to know before you get in touch. If your question isn't here, just ask.</p>
+    <h1>{{ pages["faqs"].title | inline | safe }}</h1>
+    <p class="lead">{{ pages["faqs"].lead }}</p>
   </div>
 </section>
 <section class="section section--white">
@@ -15,7 +15,7 @@ faqSchema: true
     {%- for f in faqs %}
     <details{% if loop.first %} open{% endif %}>
       <summary>{{ f.q }}</summary>
-      <div class="faq__answer"><p>{{ f.a | safe }}</p></div>
+      <div class="faq__answer">{{ f.a | md | safe }}</div>
     </details>
     {%- endfor %}
   </div>

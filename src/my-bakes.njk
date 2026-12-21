@@ -1,12 +1,12 @@
 ---
 layout: layouts/base.njk
 title: "My Bakes"
-description: "A gallery of wedding cakes, celebration cakes, cupcakes and postal treat boxes, all baked and hand decorated by Tanya's Patisserie in Dorset."
+pageKey: my-bakes
 ---
 <section class="page-head">
   <div class="container">
-    <h1>My <em>bakes</em></h1>
-    <p class="lead">Wedding cakes, celebration cakes, cupcakes and treat boxes. Every one baked from scratch and decorated by hand.</p>
+    <h1>{{ pages["my-bakes"].title | inline | safe }}</h1>
+    <p class="lead">{{ pages["my-bakes"].lead }}</p>
   </div>
 </section>
 <section class="section section--white" style="padding-top:3rem">
@@ -21,7 +21,7 @@ description: "A gallery of wedding cakes, celebration cakes, cupcakes and postal
     <div class="gallery">
       {%- for b in bakes %}
       <figure class="gallery__item" data-category="{{ b.category }}">
-        <a href="/images/bakes/{{ b.image }}" data-lightbox><img src="/images/bakes/{{ b.image }}" alt="{{ b.alt }}" sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw"></a>
+        <a href="{{ b.image }}" data-lightbox><img src="{{ b.image }}" alt="{{ b.alt }}" sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw"></a>
         <figcaption class="gallery__overlay">
           <span class="gallery__title">{{ b.title }}</span>
           <span class="gallery__date">{{ b.date }}{% if b.credit %} · Photo: {{ b.credit }}{% endif %}</span>
@@ -44,7 +44,7 @@ description: "A gallery of wedding cakes, celebration cakes, cupcakes and postal
 <dialog class="review-modal" id="review-{{ loop.index }}" aria-labelledby="review-{{ loop.index }}-title">
   <button class="review-modal__close" type="button" aria-label="Close" data-review-close>&times;</button>
   <div class="review-modal__grid">
-    <img src="/images/bakes/{{ b.image }}" alt="{{ b.alt }}" sizes="(max-width: 700px) 90vw, 340px" loading="lazy">
+    <img src="{{ b.image }}" alt="{{ b.alt }}" sizes="(max-width: 700px) 90vw, 340px" loading="lazy">
     <div class="review-modal__body">
       {% if b.review.placeholder %}{% include "placeholder-tag.njk" %}{% endif %}
       <h2 id="review-{{ loop.index }}-title">{{ b.title }}</h2>

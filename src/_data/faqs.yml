@@ -1,10 +1,10 @@
-# Questions shown on the About & FAQ page (answers can use simple HTML).
+# Questions on the FAQs page. Answers can use Markdown: **bold**, [link text](/my-bakes/).
 - q: What do you offer?
   a: Cakes, cupcakes, NYC-style cookies, cakesicles, brownies and more. I bake a wide variety of treats, so do ask if you have something specific in mind.
 - q: Can I get a custom order?
   a: Of course! I occasionally offer boxes for occasions such as Valentine's Day, but all my orders are custom made.
 - q: Do you cater weddings?
-  a: Absolutely! Whether you'd like a cake, some cupcakes or a whole dessert buffet, I would love to be part of your special day. <a href="/my-bakes/">See my wedding bakes</a>.
+  a: Absolutely! Whether you'd like a cake, some cupcakes or a whole dessert buffet, I would love to be part of your special day. [See my wedding bakes](/my-bakes/).
 - q: Do you offer allergen-free bakes?
   a: Yes, I do. Vegan, gluten free, nut free and many more. Please make any allergies clear when you ask for a quote, so I can make every necessary accommodation.
 - q: Do you have a price list?

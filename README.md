@@ -9,4 +9,4 @@ npm start        # local preview at http://localhost:8080
 npm run build    # production build into _site/
 ```
 
-See `CLAUDE.md` for where everything lives and how to make common changes.
+Content is edited in [Pages CMS](https://app.pagescms.org) (config in `.pages.yml`). See `CLAUDE.md` for where everything lives and how to make common changes.

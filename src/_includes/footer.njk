@@ -1,17 +1,17 @@
 <section class="cta-band">
   <div class="container narrow">
     <img class="doodle doodle--cta" src="/images/doodles/rolling-pin.svg" alt="" width="180" height="44" eleventy:ignore>
-    <h2>Tell me about your bake</h2>
+    <h2>{{ site.cta.title | inline | safe }}</h2>
     <span class="ornament" aria-hidden="true"></span>
-    <p>Every bake is designed and priced just for you. Send me a few details and I'll come back to you with ideas and a personal quote.</p>
-    <a class="button" href="/contact/">Let's talk cake</a>
+    <p>{{ site.cta.text }}</p>
+    <a class="button" href="/contact/">{{ site.cta.button }}</a>
   </div>
 </section>
 <footer class="site-footer">
   <div class="container site-footer__grid">
     <div class="site-footer__brand">
       <img src="/images/logo.png" alt="{{ site.name }}" width="140" height="133" loading="lazy" eleventy:ignore>
-      <p>Bespoke wedding cakes, cupcakes and dessert tables, baked from scratch in {{ site.town }}, {{ site.county }}.</p>
+      <p>{{ site.footer.text }}</p>
     </div>
     <div>
       <h2 class="site-footer__title">Explore</h2>

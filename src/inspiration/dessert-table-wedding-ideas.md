@@ -3,7 +3,7 @@ title: "Dessert tables: a relaxed alternative to tiers"
 description: "How a dessert buffet works, what to put on it, and how to mix it with a small cutting cake."
 category: "Ideas"
 date: 2026-09-10
-image: rustic-wedding-dessert-table.jpg
+image: /images/bakes/rustic-wedding-dessert-table.jpg
 imageAlt: "Rustic wedding dessert buffet with brownies, cookies and doughnuts"
 placeholder: true
 ---

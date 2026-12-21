@@ -1,12 +1,12 @@
 ---
 layout: layouts/base.njk
 title: "Wedding Cake Inspiration & Advice"
-description: "Wedding cake ideas, real weddings and practical advice from Tanya's Patisserie, a bespoke cake maker in Blandford, Dorset."
+pageKey: inspiration
 ---
 <section class="page-head">
   <div class="container">
-    <h1>Inspiration &amp; <em>advice</em></h1>
-    <p class="lead">Ideas, real weddings and honest advice to help you plan the sweetest part of your day.</p>
+    <h1>{{ pages["inspiration"].title | inline | safe }}</h1>
+    <p class="lead">{{ pages["inspiration"].lead }}</p>
   </div>
 </section>
 <section class="section section--white" style="padding-top:3rem">

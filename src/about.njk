@@ -1,43 +1,45 @@
 ---
 layout: layouts/base.njk
 title: "About Me"
-description: "Meet Tanya, the baker behind Tanya's Patisserie in Blandford, Dorset. Bespoke, allergen-friendly cakes and desserts for weddings and celebrations."
+pageKey: about
 ogImage: /images/about/tanya-portrait.jpg
 ---
+{%- set p = pages.about %}
 <section class="page-head page-head--split">
   <div class="container">
     <div>
-      <h1>Hello, I'm <em>Tanya</em></h1>
-      <p class="lead">I'm the one behind Tanya's Patisserie, baking bespoke cakes, cupcakes and dessert tables from my kitchen in Blandford, Dorset.</p>
+      <h1>{{ p.title | inline | safe }}</h1>
+      <p class="lead">{{ p.lead }}</p>
     </div>
     <div class="page-head__media">
-      <img src="/images/about/tanya-portrait.jpg" alt="Tanya arranging bakes on a wedding dessert table" sizes="(max-width: 860px) 90vw, 40vw" loading="eager">
+      <img src="{{ p.image }}" alt="{{ p.alt }}" sizes="(max-width: 860px) 90vw, 40vw" loading="eager">
     </div>
   </div>
 </section>
 
 <section class="section section--white">
   <div class="container prose">
-    <h2>It started with <em>Grandma's cookies</em></h2>
-    <p>I've been a passionate baker ever since my grandma let me help her with our family Christmas cookies, even though that involved more flour going onto the floor than in the bowl!</p>
-    <p>I spent many evenings at university, and later after work, baking all kinds of sweet treats for friends and colleagues. When 2020 hit and we were all locked inside our houses, I still wanted to spread joy through baked goods. That's how the postal boxes were born, and from them, Tanya's Patisserie!</p>
-    <p>Now I bake sweet treats for all sorts of occasions, cater for weddings, and still send deliciousness through the post.</p>
-    <blockquote>As someone with food allergies myself, I make sure that anyone with allergies and dietary needs can enjoy tasty treats too.</blockquote>
+    <h2>{{ p.story.title | inline | safe }}</h2>
+    {{ p.story.text | md | safe }}
+    {%- if p.story.quote %}
+    <blockquote>{{ p.story.quote }}</blockquote>
+    {%- endif %}
   </div>
 </section>
 
 <section class="section">
   <div class="container split split--reverse">
     <div class="split__media split__media--wide reveal">
-      <img src="/images/about/tanya-dessert-table.jpg" alt="Tanya setting out a rustic wedding dessert table" sizes="(max-width: 860px) 100vw, 50vw">
+      <img src="{{ p.work.image }}" alt="{{ p.work.alt }}" sizes="(max-width: 860px) 100vw, 50vw">
     </div>
     <div class="split__text reveal">
-      <h2>Vintage, inclusive, <em>bespoke</em></h2>
-      <p>I love boho, vintage and laid-back weddings, though I'm just as happy creating something classic and elegant. What matters most is that your cake feels like you.</p>
-      <p>Every bake is designed and priced for you, so there's no set menu and no standard fee. Tell me what you love, who's coming and any dietary needs, and I'll suggest ideas to suit your day and your budget.</p>
+      <h2>{{ p.work.title | inline | safe }}</h2>
+      {{ p.work.text | md | safe }}
+      {%- if p.work.placeholderText %}
       {% include "placeholder-tag.njk" %}
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Donec ullamcorper nulla non metus auctor fringilla.</p>
-      <a class="text-link" href="/faqs/">Read the FAQs</a>
+      {{ p.work.placeholderText | md | safe }}
+      {%- endif %}
+      <a class="text-link" href="/faqs/">{{ p.work.link }}</a>
     </div>
   </div>
 </section>
@@ -45,9 +47,9 @@ ogImage: /images/about/tanya-portrait.jpg
 <section class="section section--blush">
   <div class="container">
     <div class="promises">
-      <div class="promise"><h3>5 years of baking</h3><p>Tanya's Patisserie has been baking for celebrations across Dorset since 2020.</p></div>
-      <div class="promise"><h3>Made from scratch</h3><p>Cakes, cupcakes and other baked goodies, all baked from scratch and hand decorated by me.</p></div>
-      <div class="promise"><h3>Allergen-friendly</h3><p>Vegan, gluten free, nut free and more, so nobody misses out on dessert.</p></div>
+      {%- for o in p.promises %}
+      <div class="promise"><h3>{{ o.title }}</h3><p>{{ o.text }}</p></div>
+      {%- endfor %}
     </div>
   </div>
 </section>

@@ -16,7 +16,8 @@ npm run build
 
 | What | File |
 | --- | --- |
-| Business details, nav, placeholder-tag switch | `src/_data/site.js` |
+| Business details, nav, closing band, footer text, switches | `src/_data/site.yml` |
+| Page copy and photos (Home, About, page headings, contact form choices, shared town-page text) | `src/_data/pages/*.yml` (each page names its file with `pageKey`, which also sets its Google title and description) |
 | Gallery photos (My Bakes page, home page "featured") | `src/_data/bakes.yml` + photos in `src/images/bakes/` |
 | FAQs (FAQ page, with FAQ search data) | `src/_data/faqs.yml` |
 | Reviews (Reviews page; the first also shows on the home page) | `src/_data/reviews.yml` |
@@ -30,7 +31,19 @@ npm run build
 | Privacy policy, terms | `src/privacy-policy.md`, `src/terms.md` (layout `layouts/legal.njk`) |
 | Redirects from old Wix URLs | `netlify.toml` |
 
+## Pages CMS
+
+Tanya edits the site in [Pages CMS](https://app.pagescms.org), configured in `.pages.yml`. Each save is a commit to `main`, and Netlify republishes.
+- Copy lives in YAML data files, not in templates. When you add text to a template, put it in the matching data file and add a field to `.pages.yml`.
+  Keep every key in the data files described in `.pages.yml` (the config also has `content.merge: true`, so undescribed keys survive a save, but they can't be edited).
+- Titles use the `inline` filter: `*word*` becomes the italic accent, and a line break stays a line break. Longer text uses the `md` filter (Markdown paragraphs and links).
+- On town pages, `{town}` in the shared text (`pages/towns.yml`) and in each town's `localText` becomes the town's name (`town` filter).
+- Image fields hold full paths such as `/images/bakes/x.jpg`, which is what the CMS writes. Uploads go into `src/images/` (photos default to `src/images/bakes/`) at any size.
+- Saving a list file in the CMS rewrites it, so YAML comments in data files may be lost. Put guidance in field `description`s in `.pages.yml` instead.
+
 ## Photos
+
+Photos are plain rectangles (in thin gold mounts on the home page). No arch, oval or other masks: the only shaped photos are the tilted three-tier cake stack on town pages.
 
 Images go through `@11ty/eleventy-img` at build time: every `<img>` is resized (480/960/1600px) and given WebP automatically.
 - Don't put `width`/`height` on content images: the plugin reads them as the size to produce. It adds the right ones itself.
@@ -44,7 +57,7 @@ Photos marked "onethousandwords" in `bakes.yml` are by that photographer: keep t
 
 This is a sample build. Lorem ipsum copy and the sample reviews carry a visible "Placeholder copy" tag
 (`src/_includes/placeholder-tag.njk`). Find them with `grep -rn "placeholder" src`.
-Before launch: replace them, delete `placeholder: true` from reviews and posts, then set `showPlaceholderTags: false` in `site.js`.
+Before launch: replace them, delete `placeholder: true` from reviews and posts, then set `showPlaceholderTags: false` in `site.yml`.
 
 
 The legal pages are drafts with [square-bracket] gaps for Tanya to fill in, plus a "Draft for review" note to remove.

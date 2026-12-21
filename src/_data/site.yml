@@ -1,0 +1,39 @@
+# Site settings: business details, menu, the closing "Tell me about your bake" band,
+# footer text and the two switches. Editable in Pages CMS under "Site settings".
+name: "Tanya's Patisserie"
+url: "https://www.tanyaspatisserie.co.uk"
+email: "tanyaspatisserie@outlook.com"
+instagram: "https://www.instagram.com/tanyaspatisserie/"
+facebook: "https://www.facebook.com/tanyaspatisserie"
+handle: "@tanyaspatisserie"
+town: Blandford
+county: Dorset
+areas: [Dorset, Hampshire, Wiltshire, Somerset]
+areasText: "Dorset, Hampshire and parts of Wiltshire and Somerset"
+description: "Bespoke wedding cakes, cupcakes and dessert tables, baked from scratch in Blandford, Dorset. Vegan, gluten-free and allergen-friendly bakes available."
+shareImage: /images/bakes/four-tier-wedding-cake.jpg
+nav:
+  - text: Home
+    url: /
+  - text: About
+    url: /about/
+  - text: My Bakes
+    url: /my-bakes/
+  - text: Inspiration
+    url: /inspiration/
+  - text: Reviews
+    url: /reviews/
+  - text: FAQs
+    url: /faqs/
+headerButton: Enquire
+cta:
+  title: Tell me about your bake
+  text: "Every bake is designed and priced just for you. Send me a few details and I'll come back to you with ideas and a personal quote."
+  button: "Let's talk cake"
+footer:
+  text: "Bespoke wedding cakes, cupcakes and dessert tables, baked from scratch in Blandford, Dorset."
+cookieBanner: "I use a few cookies to see how the site is used, so I can make it better. Is that OK?"
+# Small "Placeholder" tags on lorem ipsum copy and sample reviews. Turn off once all are replaced.
+showPlaceholderTags: true
+# Keeps the whole site out of Google while it's a sample. Turn off at launch.
+noindex: true

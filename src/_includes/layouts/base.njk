@@ -4,9 +4,12 @@
   <meta charset="utf-8">
   <script>document.documentElement.classList.add("js")</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {%- set pageTitle = (title + " | " + site.name) if title and not fullTitle else (fullTitle or site.name) %}
+  {#- Pages with "pageKey" take their search engine title and description from src/_data/pages/<pageKey>.yml (Pages CMS). #}
+  {%- set seo = pages[pageKey].seo if pageKey and pages[pageKey] else {} %}
+  {%- set description = seo.description or description %}
+  {%- set pageTitle = seo.title or ((title + " | " + site.name) if title and not fullTitle else (fullTitle or site.name)) %}
   {%- set pageUrl = site.url + page.url %}
-  {%- set og = ogImage or image or "four-tier-wedding-cake.jpg" %}
+  {%- set og = ogImage or image or site.shareImage %}
   {%- set shareImage = site.url + (og if og.startsWith("/") else "/images/bakes/" + og) %}
   <title>{{ pageTitle }}</title>
   <meta name="description" content="{{ description }}">

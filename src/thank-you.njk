@@ -1,14 +1,14 @@
 ---
 layout: layouts/base.njk
 title: "Thank You"
-description: "Thanks for your enquiry."
+pageKey: thank-you
 noindex: true
 eleventyExcludeFromCollections: true
 ---
 <section class="page-head" style="padding-bottom:var(--section)">
   <div class="container narrow">
-    <h1>Thank you, <em>I'll be in touch</em></h1>
-    <p class="lead">I've received your message and will get back to you as soon as I can. Please keep an eye on your spam folder, just in case my reply lands there.</p>
+    <h1>{{ pages["thank-you"].title | inline | safe }}</h1>
+    <p class="lead">{{ pages["thank-you"].lead }}</p>
     <div class="button-row" style="justify-content:center">
       <a class="button" href="/my-bakes/">Browse my bakes</a>
       <a class="button button--ghost" href="{{ site.instagram }}" rel="noopener">Follow on Instagram</a>

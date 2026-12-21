@@ -1,0 +1,600 @@
+# Pages CMS (https://pagescms.org): the editing screens for this site.
+# Every save is a commit to main, and Netlify republishes the site about a minute later.
+# Field names here must match the keys used by the templates in src/. See "Pages CMS" in CLAUDE.md.
+
+media:
+  input: src/images
+  output: /images
+  categories: [image]
+  rename: safe
+  maxsize: 15MB
+
+settings:
+  content:
+    merge: true
+
+components:
+  seo:
+    type: object
+    label: Search engines
+    description: The title in the browser tab and Google, and the short summary under it in search results.
+    fields:
+      - name: title
+        type: string
+        label: Page title
+        required: true
+      - name: description
+        type: text
+        label: Description
+        description: About 150 characters.
+        required: true
+  heading:
+    type: string
+    description: Wrap a word in *stars* to make it italic, e.g. `Let's talk *cake*`.
+  bakePhoto:
+    type: image
+    options:
+      path: src/images/bakes
+  paragraphs:
+    type: rich-text
+    options:
+      switcher: true
+      media: false
+
+content:
+  # ---------------------------------------------------------------- Photos & reviews
+  - name: bakes
+    label: My Bakes gallery
+    icon: Image02
+    type: file
+    path: src/_data/bakes.yml
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{title} ({date})"
+    fields:
+      - name: image
+        label: Photo
+        component: bakePhoto
+        required: true
+        description: Any size. It's resized automatically.
+      - name: title
+        label: Type of cake
+        type: string
+        required: true
+        description: Shown when you hover over the photo.
+      - name: date
+        label: Month and year of the order
+        type: string
+        description: e.g. June 2025
+      - name: alt
+        label: Photo description
+        type: string
+        required: true
+        description: What's in the photo, for people using screen readers and for Google.
+      - name: category
+        label: Gallery filter
+        type: select
+        required: true
+        options:
+          values:
+            - { value: weddings, label: Weddings }
+            - { value: celebrations, label: Celebrations }
+            - { value: cupcakes, label: Cupcakes }
+            - { value: boxes, label: Treat boxes }
+      - name: featured
+        label: Show on the home page too
+        type: boolean
+        description: Keep it to about six photos.
+      - name: credit
+        label: Photographer credit
+        type: string
+      - name: review
+        label: Review for this cake
+        type: object
+        description: Optional. Adds a "Read review" button on the photo.
+        fields:
+          - name: quote
+            type: text
+          - name: name
+            type: string
+            description: e.g. Sarah & Tom
+          - name: occasion
+            type: string
+            description: e.g. Wedding
+          - name: placeholder
+            label: Sample text (shows a "Placeholder" tag)
+            type: boolean
+
+  - name: reviews
+    label: Reviews
+    icon: StarSquare
+    type: file
+    path: src/_data/reviews.yml
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{name}: {occasion}"
+    fields:
+      - name: quote
+        type: text
+        required: true
+        description: The first review also shows on the home page.
+      - name: name
+        type: string
+        required: true
+      - name: occasion
+        type: string
+      - name: image
+        label: Photo
+        component: bakePhoto
+      - name: placeholder
+        label: Sample text (shows a "Placeholder" tag)
+        type: boolean
+
+  - name: faqs
+    label: FAQs
+    icon: HelpCircle
+    type: file
+    path: src/_data/faqs.yml
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{q}"
+    fields:
+      - name: q
+        label: Question
+        type: string
+        required: true
+      - name: a
+        label: Answer
+        component: paragraphs
+        required: true
+
+  # ---------------------------------------------------------------- Journal
+  - name: posts
+    label: Inspiration posts
+    icon: News01
+    type: collection
+    path: src/inspiration
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    exclude: [inspiration.11tydata.js]
+    create:
+      label: Write a new post
+    view:
+      fields: [title, category, date]
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: fullTitle
+        label: Google title (optional)
+        type: string
+        description: Leave empty to use the title.
+      - name: description
+        label: Summary
+        type: text
+        required: true
+        description: Shown on the post cards and in Google. About 150 characters.
+      - name: category
+        type: select
+        options:
+          values: [Advice, Ideas, Real weddings]
+      - name: date
+        type: date
+        required: true
+      - name: image
+        label: Main photo
+        component: bakePhoto
+        required: true
+      - name: imageAlt
+        label: Photo description
+        type: string
+        required: true
+      - name: readingTime
+        label: Reading time
+        type: string
+        description: e.g. 5 min read
+      - name: placeholder
+        label: Sample text (shows a "Placeholder" tag)
+        type: boolean
+      - name: body
+        label: Post
+        type: rich-text
+        options:
+          path: src/images/bakes
+
+  # ---------------------------------------------------------------- Pages
+  - name: pages
+    label: Pages
+    type: group
+    items:
+      - name: home
+        label: Home
+        icon: Home01
+        type: file
+        path: src/_data/pages/home.yml
+        fields:
+          - { name: seo, component: seo }
+          - name: hero
+            label: Top of the page
+            type: object
+            fields:
+              - name: title
+                type: text
+                description: A new line in the box is a new line on the page.
+              - { name: lead, label: Intro, type: text }
+              - { name: button, label: Main button, type: string }
+              - { name: secondButton, label: Second button, type: string }
+              - { name: ribbon, label: Ribbon on the middle photo, type: string }
+              - name: photos
+                label: Three photos (the middle one is largest)
+                type: object
+                list: { min: 3, max: 3 }
+                fields:
+                  - { name: image, component: bakePhoto }
+                  - { name: alt, label: Photo description, type: string }
+          - name: welcome
+            label: Hello from Tanya
+            type: object
+            fields:
+              - { name: image, type: image, label: Portrait }
+              - { name: alt, label: Photo description, type: string }
+              - { name: title, component: heading }
+              - { name: text, component: paragraphs }
+              - { name: signature, type: string }
+              - { name: link, label: Link to About page, type: string }
+          - name: treats
+            label: Sweet things
+            type: object
+            fields:
+              - { name: title, component: heading }
+              - { name: lead, label: Intro, type: text }
+              - name: items
+                label: Cards
+                type: object
+                list:
+                  collapsible: { collapsed: true, summary: "{title}" }
+                fields:
+                  - { name: title, type: string }
+                  - { name: text, type: text }
+                  - { name: image, component: bakePhoto }
+                  - { name: alt, label: Photo description, type: string }
+                  - { name: link, type: string, description: "Page it links to, e.g. /my-bakes/" }
+          - name: menu
+            label: Menu card
+            type: object
+            fields:
+              - { name: title, component: heading }
+              - { name: text, type: text }
+              - { name: items, label: Lines, type: string, list: true }
+              - { name: button, type: string }
+          - name: values
+            label: Three badges
+            type: object
+            fields:
+              - { name: title, component: heading }
+              - name: items
+                label: Badges
+                type: object
+                list:
+                  collapsible: { collapsed: true, summary: "{title}" }
+                fields:
+                  - { name: badge, label: Word in the badge, type: string }
+                  - { name: title, type: string }
+                  - { name: text, type: text }
+          - name: gallery
+            label: Gallery strip
+            description: The photos are the ones marked "Show on the home page" in My Bakes gallery.
+            type: object
+            fields:
+              - { name: title, component: heading }
+              - { name: button, type: string }
+          - name: review
+            label: Review
+            description: Shows the first review from Reviews.
+            type: object
+            fields:
+              - { name: link, type: string }
+          - name: areas
+            label: Delivery areas
+            type: object
+            fields:
+              - { name: title, component: heading }
+              - { name: text, type: text }
+          - name: journal
+            label: Latest posts
+            type: object
+            fields:
+              - { name: title, component: heading }
+
+      - name: about
+        label: About
+        icon: UserCircle
+        type: file
+        path: src/_data/pages/about.yml
+        fields:
+          - { name: seo, component: seo }
+          - { name: title, component: heading }
+          - { name: lead, label: Intro, type: text }
+          - { name: image, type: image }
+          - { name: alt, label: Photo description, type: string }
+          - name: story
+            label: My story
+            type: object
+            fields:
+              - { name: title, component: heading }
+              - { name: text, component: paragraphs }
+              - { name: quote, label: Pull quote, type: text }
+          - name: work
+            label: How I work
+            type: object
+            fields:
+              - { name: title, component: heading }
+              - { name: image, type: image }
+              - { name: alt, label: Photo description, type: string }
+              - { name: text, component: paragraphs }
+              - name: placeholderText
+                label: Sample text
+                component: paragraphs
+                description: Shown with a "Placeholder" tag. Clear this box to remove it.
+              - { name: link, label: Link to FAQs, type: string }
+          - name: promises
+            label: Three highlights
+            type: object
+            list: true
+            fields:
+              - { name: title, type: string }
+              - { name: text, type: text }
+
+      - name: my-bakes
+        label: My Bakes
+        icon: Image02
+        type: file
+        path: src/_data/pages/my-bakes.yml
+        fields:
+          - { name: seo, component: seo }
+          - { name: title, component: heading }
+          - { name: lead, label: Intro, type: text }
+
+      - name: inspiration
+        label: Inspiration
+        icon: News01
+        type: file
+        path: src/_data/pages/inspiration.yml
+        fields:
+          - { name: seo, component: seo }
+          - { name: title, component: heading }
+          - { name: lead, label: Intro, type: text }
+
+      - name: faqs-page
+        label: FAQs
+        icon: HelpCircle
+        type: file
+        path: src/_data/pages/faqs.yml
+        fields:
+          - { name: seo, component: seo }
+          - { name: title, component: heading }
+          - { name: lead, label: Intro, type: text }
+
+      - name: reviews-page
+        label: Reviews
+        icon: StarSquare
+        type: file
+        path: src/_data/pages/reviews.yml
+        fields:
+          - { name: seo, component: seo }
+          - { name: title, component: heading }
+          - { name: lead, label: Intro, type: text }
+          - name: leaveReview
+            label: Leave a review
+            type: object
+            fields:
+              - { name: title, component: heading }
+              - { name: text, type: text }
+              - { name: button, label: Facebook button, type: string }
+              - { name: secondButton, label: Message button, type: string }
+
+      - name: contact
+        label: Contact
+        icon: Mail01
+        type: file
+        path: src/_data/pages/contact.yml
+        fields:
+          - { name: seo, component: seo }
+          - { name: title, component: heading }
+          - { name: lead, label: Intro, type: text }
+          - { name: detailsTitle, label: Contact details title, component: heading }
+          - { name: detailsText, label: Contact details text, type: text }
+          - { name: delivery, label: Delivery line, type: string }
+          - { name: occasions, label: "Form: occasion choices", type: string, list: true }
+          - { name: interests, label: "Form: 'What are you thinking of?' choices", type: string, list: true }
+          - { name: button, label: Send button, type: string }
+
+      - name: thank-you
+        label: Thank you (after the form)
+        icon: CheckmarkCircle01
+        type: file
+        path: src/_data/pages/thank-you.yml
+        fields:
+          - { name: seo, component: seo }
+          - { name: title, component: heading }
+          - { name: lead, label: Intro, type: text }
+
+      - name: not-found
+        label: Page not found
+        icon: Alert02
+        type: file
+        path: src/_data/pages/not-found.yml
+        fields:
+          - { name: seo, component: seo }
+          - { name: title, component: heading }
+          - { name: lead, label: Intro, type: text }
+
+      - name: privacy
+        label: Privacy policy
+        icon: SecurityLock
+        type: file
+        path: src/privacy-policy.md
+        format: yaml-frontmatter
+        fields:
+          - { name: layout, type: string, hidden: true, default: layouts/legal.njk }
+          - { name: title, type: string, required: true }
+          - { name: description, label: Summary for Google, type: text }
+          - { name: updated, label: Last updated, type: string, description: e.g. December 2026 }
+          - { name: body, label: Policy, type: rich-text }
+
+      - name: terms
+        label: Terms & conditions
+        icon: File01
+        type: file
+        path: src/terms.md
+        format: yaml-frontmatter
+        fields:
+          - { name: layout, type: string, hidden: true, default: layouts/legal.njk }
+          - { name: title, type: string, required: true }
+          - { name: description, label: Summary for Google, type: text }
+          - { name: updated, label: Last updated, type: string, description: e.g. December 2026 }
+          - { name: body, label: Policy, type: rich-text }
+
+  # ---------------------------------------------------------------- Town pages
+  - name: towns
+    label: Town pages
+    type: group
+    items:
+      - name: areas
+        label: Towns
+        icon: Location01
+        type: file
+        path: src/_data/areas.yml
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{town}"
+        fields:
+          - name: slug
+            label: Web address
+            type: string
+            required: true
+            pattern:
+              regex: "^[a-z0-9-]+$"
+              message: Lowercase letters, numbers and dashes only.
+            description: "The page is /wedding-cakes-**slug**/. Changing it changes the page's address."
+          - { name: town, type: string, required: true }
+          - { name: county, type: string, required: true }
+          - name: image
+            label: Photo for sharing
+            component: bakePhoto
+            description: Used when the page is shared on social media.
+          - { name: imageAlt, label: Photo description, type: string }
+          - { name: intro, type: text, required: true }
+          - name: setting
+            label: Venue types
+            type: string
+            description: "Finishes the title \"Baking for <town>'s ...\", e.g. harbour and coastal venues"
+          - name: localText
+            label: Local text
+            component: paragraphs
+            description: Write {town} where the town's name should go.
+          - name: localPlaceholder
+            label: Sample text (shows a "Placeholder" tag)
+            type: boolean
+          - name: tiers
+            label: Three-tier cake photos (bottom tier first)
+            type: object
+            list: { min: 3, max: 3 }
+            fields:
+              - { name: image, component: bakePhoto }
+              - { name: alt, label: Photo description, type: string }
+
+      - name: town-shared
+        label: Shared town page text
+        icon: TextAlignLeft
+        type: file
+        path: src/_data/pages/towns.yml
+        fields:
+          - name: offerTitle
+            label: First section title
+            component: heading
+            description: "Used on every town page. Write {town} where the town's name should go. Wrap a word in *stars* for italics."
+          - { name: offerText, label: First section intro, type: text }
+          - name: offer
+            label: First section cards
+            type: object
+            list: true
+            fields:
+              - { name: title, type: string }
+              - { name: text, type: text }
+          - { name: localImage, label: Photo beside the local text, component: bakePhoto }
+          - { name: localImageAlt, label: Photo description, type: string }
+          - { name: stepsTitle, label: Ordering steps title, component: heading }
+          - name: steps
+            label: Ordering steps
+            type: object
+            list: true
+            fields:
+              - { name: title, type: string }
+              - { name: text, type: text }
+          - { name: galleryTitle, label: Gallery title, component: heading }
+          - name: faqs
+            label: FAQs
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{q}" }
+            fields:
+              - { name: q, label: Question, type: string }
+              - { name: a, label: Answer, component: paragraphs }
+
+  # ---------------------------------------------------------------- Settings
+  - name: site
+    label: Site settings
+    icon: Settings01
+    type: file
+    path: src/_data/site.yml
+    fields:
+      - { name: name, label: Business name, type: string, required: true }
+      - { name: url, label: Web address, type: string, required: true }
+      - { name: email, type: string, required: true }
+      - { name: instagram, label: Instagram link, type: string }
+      - { name: facebook, label: Facebook link, type: string }
+      - { name: handle, label: Instagram handle, type: string }
+      - { name: town, type: string }
+      - { name: county, type: string }
+      - { name: areas, label: Counties covered (for Google), type: string, list: true }
+      - { name: areasText, label: Areas covered (as a sentence), type: string }
+      - { name: description, label: Business summary (for Google), type: text }
+      - { name: shareImage, label: Default photo for social sharing, component: bakePhoto }
+      - name: nav
+        label: Menu
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{text}" }
+        fields:
+          - { name: text, type: string }
+          - { name: url, label: Link, type: string }
+      - { name: headerButton, label: Menu button, type: string }
+      - name: cta
+        label: Closing band on every page
+        type: object
+        fields:
+          - { name: title, component: heading }
+          - { name: text, type: text }
+          - { name: button, type: string }
+      - name: footer
+        type: object
+        fields:
+          - { name: text, type: text }
+      - { name: cookieBanner, label: Cookie banner text, type: text }
+      - name: showPlaceholderTags
+        label: Show "Placeholder" tags
+        type: boolean
+        description: Turn off once all the sample text has been replaced.
+      - name: noindex
+        label: Hide the site from Google
+        type: boolean
+        description: Turn off when the site goes live.
