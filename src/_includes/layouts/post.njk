@@ -16,7 +16,7 @@ layout: layouts/base.njk
 </article>
 <section class="section">
   <div class="container">
-    <div class="section-head"><h2>More <em>inspiration</em></h2></div>
+    <div class="section-head"><h2>More from the blog</h2></div>
     <div class="post-grid">
       {%- for post in collections.post | reverse | exceptUrl(page.url) | head(3) %}
       {% include "post-card.njk" %}

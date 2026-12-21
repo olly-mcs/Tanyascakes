@@ -13,7 +13,7 @@ eleventyComputed:
 <section class="page-head page-head--split">
   <div class="container">
     <div>
-      <h1>Wedding cakes in <em>{{ area.town }}</em></h1>
+      <h1>Wedding cakes in {{ area.town }}</h1>
       <p class="lead">{{ area.intro }}</p>
       <div class="button-row">
         <a class="button" href="/contact/">{{ site.cta.button }}</a>
@@ -51,7 +51,7 @@ eleventyComputed:
       <img src="{{ tp.localImage }}" alt="{{ tp.localImageAlt }}" sizes="(max-width: 860px) 100vw, 50vw">
     </div>
     <div class="split__text reveal">
-      <h2>Baking for {{ area.town }}'s <em>{{ area.setting }}</em></h2>
+      <h2>Baking for {{ area.town }}'s {{ area.setting }}</h2>
       {% if area.localPlaceholder %}{% include "placeholder-tag.njk" %}{% endif %}
       {{ area.localText | town(area.town) | md | safe }}
     </div>
@@ -85,7 +85,7 @@ eleventyComputed:
 
 <section class="section">
   <div class="container faq">
-    <div class="section-head"><h2>Wedding cakes in {{ area.town }}: <em>FAQs</em></h2></div>
+    <div class="section-head"><h2>Wedding cakes in {{ area.town }}: FAQs</h2></div>
     {%- for f in tp.faqs %}
     <details{% if loop.first %} open{% endif %}>
       <summary>{{ f.q | town(area.town) }}</summary>
@@ -97,7 +97,7 @@ eleventyComputed:
 
 <section class="section section--white">
   <div class="container center">
-    <h2>Also <em>covering</em></h2>
+    <h2>Also covering</h2>
     <div class="areas">
       {%- for a in areas %}{% if a.slug != area.slug %}
       <a class="area-link" href="/wedding-cakes-{{ a.slug }}/"><strong>{{ a.town }}</strong><span>Wedding cakes in {{ a.town }}</span></a>

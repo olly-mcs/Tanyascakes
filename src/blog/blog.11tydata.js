@@ -2,5 +2,5 @@
 export default {
   layout: "layouts/post.njk",
   tags: ["post"],
-  permalink: "/inspiration/{{ page.fileSlug }}/",
+  permalink: "/blog/{{ page.fileSlug }}/",
 };

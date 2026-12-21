@@ -1,7 +1,9 @@
 <a class="post-card reveal" href="{{ post.url }}">
   <div class="post-card__media"><img src="{{ post.data.image }}" alt="{{ post.data.imageAlt }}" sizes="(max-width: 860px) 90vw, 33vw"></div>
-  <p class="post-meta">{{ post.data.category }}</p>
-  <h3>{{ post.data.title }}</h3>
-  <p>{{ post.data.description }}</p>
-  {% if post.data.placeholder %}{% include "placeholder-tag.njk" %}{% endif %}
+  <div class="post-card__body">
+    <p class="post-meta">{{ post.data.category }}</p>
+    <h3>{{ post.data.title }}</h3>
+    <p>{{ post.data.description }}</p>
+    {% if post.data.placeholder %}{% include "placeholder-tag.njk" %}{% endif %}
+  </div>
 </a>

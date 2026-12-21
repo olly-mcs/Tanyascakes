@@ -30,7 +30,6 @@ components:
         required: true
   heading:
     type: string
-    description: Wrap a word in *stars* to make it italic, e.g. `Let's talk *cake*`.
   bakePhoto:
     type: image
     options:
@@ -214,13 +213,13 @@ content:
 
   # ---------------------------------------------------------------- Journal
   - name: posts
-    label: Inspiration posts
+    label: Blog posts
     icon: News01
     type: collection
-    path: src/inspiration
+    path: src/blog
     format: yaml-frontmatter
     filename: "{primary}.md"
-    exclude: [inspiration.11tydata.js]
+    exclude: [blog.11tydata.js]
     create:
       label: Write a new post
     view:
@@ -405,11 +404,11 @@ content:
           - { name: title, component: heading }
           - { name: lead, label: Intro, type: text }
 
-      - name: inspiration
-        label: Inspiration
+      - name: blog
+        label: Blog
         icon: News01
         type: file
-        path: src/_data/pages/inspiration.yml
+        path: src/_data/pages/blog.yml
         fields:
           - { name: seo, component: seo }
           - { name: title, component: heading }
@@ -564,7 +563,7 @@ content:
           - name: offerTitle
             label: First section title
             component: heading
-            description: "Used on every town page. Write {town} where the town's name should go. Wrap a word in *stars* for italics."
+            description: "Used on every town page. Write {town} where the town's name should go."
           - { name: offerText, label: First section intro, type: text }
           - name: offer
             label: First section cards

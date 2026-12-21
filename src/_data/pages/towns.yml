@@ -1,5 +1,5 @@
 # Copy shared by every town page (/wedding-cakes-<town>/). Write {town} where the town's name should go.
-offerTitle: Cakes and desserts *your way*
+offerTitle: Cakes and desserts your way
 offerText: "Whether you're after a classic tiered cake, cupcakes a plenty or a full dessert buffet, it's about what works best for you and your wedding."
 offer:
   - title: Wedding cakes
@@ -18,7 +18,7 @@ steps:
     text: "I'll suggest designs and flavours and send you a quote for exactly the desserts you want. No standard fee."
   - title: Baked and delivered
     text: Everything is baked from scratch close to your date, then delivered and set up at your venue in {town}.
-galleryTitle: Wedding cake *inspiration*
+galleryTitle: Wedding cake inspiration
 faqs:
   - q: Do you deliver wedding cakes to {town}?
     a: Yes. I deliver and set up wedding cakes and dessert tables at venues in and around {town}. Delivery is priced by distance from my kitchen in Blandford.
@@ -27,4 +27,4 @@ faqs:
   - q: Can you make a vegan or gluten-free wedding cake?
     a: Yes. I make vegan, gluten-free, nut-free and other allergen-friendly bakes. Just let me know about any dietary needs when you ask for a quote.
   - q: How far ahead should I book?
-    a: "As early as you can, especially for summer weekends. If I have a slot free, I'll always try to fit you in at short notice. Read my guide on [how to choose a wedding cake maker](/inspiration/how-to-choose-the-right-wedding-cake-maker/) for more tips."
+    a: "As early as you can, especially for summer weekends. If I have a slot free, I'll always try to fit you in at short notice. Read my guide on [how to choose a wedding cake maker](/blog/how-to-choose-the-right-wedding-cake-maker/) for more tips."

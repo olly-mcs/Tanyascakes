@@ -23,7 +23,7 @@ npm run build
 | Reviews (Reviews page; the first also shows on the home page) | `src/_data/reviews.yml` |
 | What I bake landing pages (`/wedding-cakes/`, `/dessert-tables/`, `/cupcakes-and-treats/`) | `src/_data/services.yml`, template `src/services.njk` (their FAQs are drafts for Tanya to confirm) |
 | Local landing pages (`/wedding-cakes-<slug>/`) | `src/_data/areas.yml`, template `src/areas.njk` |
-| Blog / Inspiration articles | `src/inspiration/*.md` (shared settings in `inspiration.11tydata.js`) |
+| Blog posts (`/blog/<file>/`; old `/inspiration/` links redirect) | `src/blog/*.md` (shared settings in `blog.11tydata.js`) |
 | Page layout, meta tags | `src/_includes/layouts/base.njk` |
 | Header, footer + closing CTA, cookie banner | `src/_includes/header.njk`, `footer.njk`, `cookie-banner.njk` |
 | Search engine data (Bakery, Article, FAQPage) | `src/_includes/schema.njk` |
@@ -37,7 +37,7 @@ npm run build
 Tanya edits the site in [Pages CMS](https://app.pagescms.org), configured in `.pages.yml`. Each save is a commit to `main`, and Netlify republishes.
 - Copy lives in YAML data files, not in templates. When you add text to a template, put it in the matching data file and add a field to `.pages.yml`.
   Keep every key in the data files described in `.pages.yml` (the config also has `content.merge: true`, so undescribed keys survive a save, but they can't be edited).
-- Titles use the `inline` filter: `*word*` becomes the italic accent, and a line break stays a line break. Longer text uses the `md` filter (Markdown paragraphs and links).
+- Titles use the `inline` filter (a line break stays a line break). Headings are plain text: no italic accent words (Tanya's preference). Longer text uses the `md` filter (Markdown paragraphs and links).
 - On town pages, `{town}` in the shared text (`pages/towns.yml`) and in each town's `localText` becomes the town's name (`town` filter).
 - Image fields hold full paths such as `/images/bakes/x.jpg`, which is what the CMS writes. Uploads go into `src/images/` (photos default to `src/images/bakes/`) at any size.
 - Saving a list file in the CMS rewrites it, so YAML comments in data files may be lost. Put guidance in field `description`s in `.pages.yml` instead.
@@ -52,7 +52,7 @@ The home hero is a full-width photo (`src/images/hero/`, built at 960/1600/2400p
 Hand-drawn baking illustrations in plum line art live in `src/images/illustrations/` (transparent PNGs, `eleventy:ignore`).
 Include them with `{% set illo = "scales" %}{% set illoClass = "illo--head" %}{% include "illo.njk" %}`. Use one per page or section, beside photos rather than on top of them.
 `rolling-pin-filled.png` has a cream fill so it can cross the candy-stripe closing band. Tanya didn't want the measuring cups, so they aren't included.
-Current uses: whisk (home welcome), rolling pin (closing band), stand mixer (About), piping bag (My Bakes, Wedding cakes), sieve (Dessert tables), cupcake case (Cupcakes & treats), scales (FAQs), star cutter (Inspiration), heart cutter (Reviews, Thank you), flour (Contact), egg (404).
+Current uses: whisk (home welcome), rolling pin (closing band), stand mixer (About), piping bag (My Bakes, Wedding cakes), sieve (Dessert tables), cupcake case (Cupcakes & treats), scales (FAQs), star cutter (Blog), heart cutter (Reviews, Thank you), flour (Contact), egg (404).
 
 The home page passes `journalStrip: true`, which shows the latest three posts under the closing band (in `footer.njk`).
 

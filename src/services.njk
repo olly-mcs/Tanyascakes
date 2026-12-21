@@ -58,7 +58,7 @@ eleventyComputed:
 {%- if svc.faqs and svc.faqs.length %}
 <section class="section section--white">
   <div class="container faq">
-    <div class="section-head"><h2>{{ svc.navTitle }}: <em>FAQs</em></h2></div>
+    <div class="section-head"><h2>{{ svc.navTitle }}: FAQs</h2></div>
     {% if svc.faqPlaceholder %}{% include "placeholder-tag.njk" %}{% endif %}
     {%- for f in svc.faqs %}
     <details{% if loop.first %} open{% endif %}>
@@ -72,7 +72,7 @@ eleventyComputed:
 
 <section class="section">
   <div class="container center">
-    <h2>More things <em>I bake</em></h2>
+    <h2>More things I bake</h2>
     <div class="areas">
       {%- for s in services %}{% if s.slug != svc.slug %}
       <a class="area-link" href="/{{ s.slug }}/"><strong>{{ s.navTitle }}</strong><span>{{ s.lead | truncate(70) }}</span></a>

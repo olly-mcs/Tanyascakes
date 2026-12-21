@@ -1,12 +1,12 @@
 seo:
   title: "About Me | Tanya's Patisserie"
   description: "Meet Tanya, the baker behind Tanya's Patisserie in Blandford, Dorset. Bespoke, allergen-friendly cakes and desserts for weddings and celebrations."
-title: "Hello, I'm *Tanya*"
+title: "Hello, I'm Tanya"
 lead: "I'm the one behind Tanya's Patisserie, baking bespoke cakes, cupcakes and dessert tables from my kitchen in Blandford, Dorset."
 image: /images/about/tanya-portrait.jpg
 alt: Tanya arranging bakes on a wedding dessert table
 story:
-  title: "It started with *Grandma's cookies*"
+  title: "It started with Grandma's cookies"
   text: |-
     I've been a passionate baker ever since my grandma let me help her with our family Christmas cookies, even though that involved more flour going onto the floor than in the bowl!
 
@@ -15,7 +15,7 @@ story:
     Now I bake sweet treats for all sorts of occasions, cater for weddings, and still send deliciousness through the post.
   quote: "As someone with food allergies myself, I make sure that anyone with allergies and dietary needs can enjoy tasty treats too."
 work:
-  title: "Vintage, inclusive, *bespoke*"
+  title: "Vintage, inclusive, bespoke"
   image: /images/about/tanya-dessert-table.jpg
   alt: Tanya setting out a rustic wedding dessert table
   text: |-

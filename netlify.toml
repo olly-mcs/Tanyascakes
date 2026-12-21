@@ -11,6 +11,10 @@
   to = "/about/"
   status = 301
 [[redirects]]
+  from = "/inspiration/*"
+  to = "/blog/:splat"
+  status = 301
+[[redirects]]
   from = "/contact-reviews"
   to = "/contact/"
   status = 301

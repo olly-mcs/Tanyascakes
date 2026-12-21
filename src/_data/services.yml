@@ -5,12 +5,12 @@
   seo:
     title: "Wedding Cakes Dorset | Bespoke Buttercream Wedding Cakes | Tanya's Patisserie"
     description: "Bespoke buttercream wedding cakes baked from scratch in Blandford, Dorset. Semi-naked, vintage Lambeth and classic tiers, with vegan and allergen-friendly options."
-  title: "Wedding *cakes*"
+  title: "Wedding cakes"
   lead: "Classic tiers, semi-naked and rustic, or vintage Lambeth piping. Buttercream cakes designed around you and your day."
   image: /images/bakes/four-tier-wedding-cake.jpg
   imageAlt: Four-tier white wedding cake decorated with piped pearls
   illustration: piping-bag
-  introTitle: "I would love to be part of *your special day*"
+  introTitle: "I would love to be part of your special day"
   intro: |-
     Whether you'd like a cake, some cupcakes or a whole dessert buffet, I would love to be part of your special day.
 
@@ -22,7 +22,7 @@
       text: Ruffles, pearls and piped swags, in heart or round shapes, in your colours.
     - title: Classic tiers
       text: Clean, elegant tiers for a more traditional wedding.
-  galleryTitle: "Wedding cakes I've *baked*"
+  galleryTitle: "Wedding cakes I've baked"
   photos:
       - image: /images/bakes/four-tier-wedding-cake.jpg
         alt: Four-tier white wedding cake decorated with piped pearls
@@ -58,12 +58,12 @@
   seo:
     title: "Wedding Dessert Tables Dorset | Dessert Buffets | Tanya's Patisserie"
     description: "Wedding dessert tables and dessert buffets from Tanya's Patisserie in Blandford, Dorset. Brownies, NYC-style cookies, cakesicles and cupcakes, all baked from scratch."
-  title: "Dessert *tables*"
+  title: "Dessert tables"
   lead: "Brownies, cookies, cakesicles and more, laid out as a relaxed dessert buffet for your guests to help themselves."
   image: /images/bakes/rustic-wedding-dessert-table.jpg
   imageAlt: Rustic wedding dessert buffet with brownies, cookies and doughnuts
   illustration: sieve
-  introTitle: "A whole *dessert buffet*"
+  introTitle: "A whole dessert buffet"
   intro: |-
     Swap the tiers for a dessert buffet, or have both. I bake cakes, cupcakes, NYC-style cookies, cakesicles, brownies and more, so do ask if you have something specific in mind.
 
@@ -75,7 +75,7 @@
       text: Vegan, gluten free, nut free and more, so every guest can enjoy a sweet treat.
     - title: With or without a cake
       text: Have a dessert table on its own, or alongside a smaller cutting cake.
-  galleryTitle: "Dessert tables I've *set up*"
+  galleryTitle: "Dessert tables I've set up"
   photos:
       - image: /images/bakes/love-and-cake-dessert-table.jpg
         alt: Wedding dessert table with a small tiered cake, brownies and an "all you need is love and cake" sign
@@ -101,12 +101,12 @@
   seo:
     title: "Cupcakes & Treat Boxes Dorset | Tanya's Patisserie"
     description: "Wedding and celebration cupcakes, NYC-style cookies and postal treat boxes from Tanya's Patisserie in Blandford, Dorset. Vegan and allergen-friendly options."
-  title: "Cupcakes & *treats*"
+  title: "Cupcakes & treats"
   lead: "Cupcakes a plenty, in your colours and flavours. Perfect on their own, or alongside a smaller cutting cake."
   image: /images/bakes/baileys-wedding-cupcakes.jpg
   imageAlt: Baileys cupcakes with purple buttercream and gold hearts
   illustration: cupcake-case
-  introTitle: "Sweet treats for *all sorts of occasions*"
+  introTitle: "Sweet treats for all sorts of occasions"
   intro: |-
     I bake sweet treats for all sorts of occasions, cater for weddings, and still send deliciousness through the post.
 
@@ -118,7 +118,7 @@
       text: Set boxes for dates such as Mother's Day, or completely personalised ones.
     - title: Celebrations
       text: Birthdays, anniversaries and everything in between.
-  galleryTitle: "Cupcakes and treats I've *baked*"
+  galleryTitle: "Cupcakes and treats I've baked"
   photos:
       - image: /images/bakes/baileys-wedding-cupcakes.jpg
         alt: Baileys cupcakes with purple buttercream swirls and gold hearts, with a wooden flavour tag

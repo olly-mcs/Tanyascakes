@@ -233,9 +233,13 @@ p { margin: 0 0 1.1em; }
 .post-card h3 { color: var(--plum-dark); margin-bottom: 0.5rem; }
 .post-card p { color: var(--muted); font-size: 0.98rem; }
 .post-meta { font-size: var(--fs-eyebrow); letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 0.6rem; }
-.post-grid--feature .post-card:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--gap); align-items: center; }
+.post-card__body { display: flex; flex-direction: column; flex: 1; }
+.post-grid--feature .post-card:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; padding-bottom: clamp(2rem, 4vw, 3rem); margin-bottom: clamp(0.5rem, 2vw, 1.5rem); border-bottom: 1px solid var(--line); }
 .post-grid--feature .post-card:first-child .post-card__media { margin: 0; }
-.post-grid--feature .post-card:first-child h3 { font-size: var(--fs-h2); }
+.post-grid--feature .post-card:first-child .post-card__media img { aspect-ratio: 3 / 2; }
+.post-grid--feature .post-card:first-child h3 { font-size: var(--fs-h2); margin-bottom: 1rem; }
+.post-grid--feature .post-card:first-child p:not(.post-meta) { font-size: var(--fs-body); }
+.post-grid--feature .post-card:first-child .post-card__body::after { content: "Read the post"; align-self: flex-start; margin-top: 0.5rem; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--plum); border-bottom: 1px solid var(--gold); padding-bottom: 0.2em; }
 @media (max-width: 860px) {
   .post-grid, .post-grid--feature .post-card:first-child { grid-template-columns: 1fr; }
 }
@@ -423,8 +427,6 @@ p { margin: 0 0 1.1em; }
 .doily-card blockquote { margin: 0; font-family: var(--serif); font-weight: 300; font-size: clamp(1.3rem, 2.3vw, 1.75rem); line-height: 1.45; color: var(--plum-dark); }
 .doily-card cite { display: block; margin-top: 1.25rem; font-style: normal; font-size: var(--fs-small); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 
-/* Journal cards */
-.post-grid--vintage .post-card { text-align: center; align-items: center; }
 
 /* My Bakes: caption overlay on the bottom third, shown on hover (always shown on touch screens) */
 .gallery__item { position: relative; }
