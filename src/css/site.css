@@ -63,7 +63,7 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 300; line-height: 1.1; 
 h1 { font-size: var(--fs-h1); }
 h2 { font-size: var(--fs-h2); }
 h3 { font-size: var(--fs-h3); }
-h1 em, h2 em, h3 em { font-style: italic; color: var(--plum); }
+h1 em, h2 em, h3 em { font-style: italic; color: inherit; }
 p { margin: 0 0 1.1em; }
 :focus-visible { outline: 2px solid var(--gold-deep); outline-offset: 3px; }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -179,11 +179,6 @@ p { margin: 0 0 1.1em; }
   .hero__badge { left: -1.25rem; width: 7rem; height: 7rem; font-size: 1rem; }
 }
 
-/* Ticker strip */
-.strip { background: var(--plum-dark); color: #f3e9f5; padding-block: 1.1rem; overflow: hidden; }
-.strip ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 2.25rem; list-style: none; margin: 0; padding: 0 var(--gap); }
-.strip li { font-size: 0.76rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
-.strip li::before { content: "✦"; color: var(--gold); margin-right: 0.85rem; font-size: 0.7rem; }
 
 /* ---------- Page header (inner pages) ---------- */
 .page-head { padding-block: clamp(3.5rem, 8vw, 6.5rem) clamp(2.5rem, 5vw, 4rem); text-align: center; }
@@ -227,10 +222,9 @@ p { margin: 0 0 1.1em; }
 .manifesto__list li:nth-child(even) { font-style: italic; color: var(--gold); }
 
 /* ---------- Promises ---------- */
-.promises { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); counter-reset: promise; }
-.promise { border-top: 1px solid var(--gold); padding-top: 1.75rem; }
-.promise::before { counter-increment: promise; content: "0" counter(promise); display: block; font-family: var(--serif); font-style: italic; font-size: 1.4rem; color: var(--gold-deep); margin-bottom: 0.6rem; }
-.promise p { color: var(--muted); }
+.promises { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); text-align: center; }
+.promise::before { content: ""; display: block; width: 110px; height: 16px; margin: 0 auto 1rem; background: url("/images/ornament.svg") center / contain no-repeat; }
+.promise p { color: var(--muted); max-width: 340px; margin-inline: auto; }
 @media (max-width: 860px) { .promises { grid-template-columns: 1fr; } }
 
 /* ---------- Photo mosaic (home) ---------- */
@@ -360,10 +354,11 @@ p { margin: 0 0 1.1em; }
 .legal-note { background: #fff1c9; border: 1px dashed #d9a521; border-radius: var(--radius); padding: 1rem 1.25rem; font-size: var(--fs-small); margin-bottom: 2rem; }
 
 /* ---------- CTA band + footer ---------- */
-.cta-band { position: relative; background: var(--plum) url("/images/pattern.svg") center / 420px; color: #f3e9f5; text-align: center; padding-block: var(--section); }
-.cta-band h2 { color: var(--white); font-size: var(--fs-h1); }
-.cta-band h2 em { color: var(--gold); }
-.cta-band .container { margin-inline: auto; }
+.cta-band { position: relative; text-align: center; padding-block: calc(var(--section) + var(--scallop)) var(--section); background: repeating-linear-gradient(90deg, var(--stripe) 0 calc(var(--scallop) * 2), var(--white) calc(var(--scallop) * 2) calc(var(--scallop) * 4)); }
+.cta-band::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: var(--scallop); background: radial-gradient(circle at 50% 0, var(--cream) calc(var(--scallop) - 0.5px), transparent var(--scallop)) 0 0 / calc(var(--scallop) * 2) var(--scallop) repeat-x; }
+.cta-band .container { margin-inline: auto; background: var(--cream); padding: clamp(2.5rem, 6vw, 4rem) clamp(1.5rem, 5vw, 4rem); border: 1px solid var(--gold); outline: 1px solid var(--gold); outline-offset: -10px; border-radius: 6px; box-shadow: 0 20px 50px rgba(47, 36, 51, 0.12); }
+.cta-band h2 { font-size: var(--fs-h1); }
+.cta-band p { color: var(--muted); }
 .site-footer { background: var(--plum-dark); color: #d9c9de; font-size: 0.95rem; padding-top: clamp(3.5rem, 7vw, 5rem); }
 .site-footer a { color: #f3e9f5; text-decoration: none; }
 .site-footer a:hover { color: var(--gold); }
@@ -391,4 +386,148 @@ p { margin: 0 0 1.1em; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
-@media (max-width: 640px) { .strip li:last-child { display: none; } }
+
+/* =====================================================================
+   Vintage patisserie (Lambeth-inspired) pieces
+   Awning stripes, scalloped edges, oval cameo frames with piped-pearl
+   rings, ribbons, doily cards and a vintage menu card.
+   ===================================================================== */
+:root {
+  --stripe: #f1d6db;      /* awning pink */
+  --mint: #dcefe9;        /* pastel mint, from Tanya's original Wix palette */
+  --mint-deep: #a9d7cb;
+  --scallop: 22px;        /* scallop radius */
+}
+
+/* Piped swag divider under headings */
+.ornament { display: block; width: 180px; height: 26px; margin: 0.25rem auto 1.5rem; background: url("/images/ornament.svg") center / contain no-repeat; }
+.section-head .ornament { margin-bottom: 1.25rem; }
+
+/* Striped awning with a scalloped edge, under the header */
+.awning { position: relative; height: 54px; background: repeating-linear-gradient(90deg, var(--stripe) 0 calc(var(--scallop) * 2), var(--white) calc(var(--scallop) * 2) calc(var(--scallop) * 4)); }
+.awning::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 100%; height: var(--scallop);
+  background:
+    radial-gradient(circle at 50% 0, var(--stripe) calc(var(--scallop) - 0.5px), transparent var(--scallop)) 0 0 / calc(var(--scallop) * 4) var(--scallop) repeat-x,
+    radial-gradient(circle at 50% 0, var(--white) calc(var(--scallop) - 0.5px), transparent var(--scallop)) calc(var(--scallop) * 2) 0 / calc(var(--scallop) * 4) var(--scallop) repeat-x;
+  filter: drop-shadow(0 3px 2px rgba(97, 32, 128, 0.08));
+}
+
+/* Centred hero */
+.vhero { padding-top: clamp(4rem, 8vw, 6.5rem); padding-bottom: var(--section); }
+.vhero__title { font-size: var(--fs-display); line-height: 1.04; margin-bottom: 0.75rem; }
+.vhero__title, .vhero h1 em { color: var(--plum-dark); }
+.vhero__lead { max-width: 640px; margin-inline: auto; }
+
+/* Oval cameo photos with piped-pearl rings */
+.cameos { display: grid; grid-template-columns: 1fr 1.35fr 1fr; align-items: center; gap: clamp(1rem, 4vw, 3.5rem); margin-top: clamp(3rem, 6vw, 4.5rem); }
+.cameo { position: relative; margin: 0; padding: 12px; border-radius: 50%; border: 1px solid var(--gold); background: var(--cream); }
+.cameo::before { content: ""; position: absolute; inset: -14px; border-radius: 50%; border: 5px dotted var(--gold); opacity: 0.55; pointer-events: none; }
+.cameo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 50%; }
+.cameo--side { transform: translateY(18%); }
+.cameo--main .ribbon { position: absolute; left: 50%; bottom: -1.1rem; transform: translateX(-50%); white-space: nowrap; }
+
+/* Ribbon banner with notched ends */
+.ribbon {
+  display: inline-block; background: var(--plum); color: var(--white);
+  font-family: var(--serif); font-style: italic; font-weight: 300; font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+  padding: 0.55rem 2.4rem;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 50%, 100% 100%, 0 100%, 14px 50%);
+  box-shadow: 0 6px 14px rgba(63, 20, 84, 0.2);
+}
+
+/* Doily background (soft lace dots) */
+.section--doily { background-color: var(--white); background-image: radial-gradient(circle, rgba(227, 173, 28, 0.16) 1.4px, transparent 1.8px); background-size: 22px 22px; }
+.section--doily .narrow { background: var(--white); padding: clamp(2rem, 5vw, 3.5rem); border-radius: 50% 50% var(--radius) var(--radius) / 180px 180px var(--radius) var(--radius); box-shadow: 0 0 0 1px var(--line), 0 0 0 10px var(--white), 0 0 0 11px var(--gold); }
+.portrait-frame { width: 220px; margin: 0 auto 1.75rem; padding: 8px; border: 1px solid var(--gold); border-radius: 50%; position: relative; }
+.portrait-frame::before { content: ""; position: absolute; inset: -12px; border-radius: 50%; border: 4px dotted var(--gold); opacity: 0.5; }
+.portrait-frame img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 30%; border-radius: 50%; }
+
+/* What I bake: arched frames on a pastel plinth */
+.treats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); text-align: center; }
+.treat { text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center; }
+.treat__frame { display: block; width: 82%; padding: 10px; border: 1px solid var(--gold); border-radius: 999px 999px 12px 12px; margin-bottom: 1.5rem; background: var(--white); transition: transform 0.4s ease; }
+.treat:hover .treat__frame { transform: translateY(-4px); }
+.treat__frame img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 999px 999px 6px 6px; }
+.treat p { color: var(--muted); max-width: 320px; }
+@media (max-width: 860px) { .treats { grid-template-columns: 1fr; max-width: 420px; margin-inline: auto; } }
+
+/* Candy-stripe section with a vintage menu card */
+.section--candy { background: repeating-linear-gradient(135deg, var(--mint) 0 26px, #eaf6f2 26px 52px); }
+.menu-card {
+  max-width: 640px; margin-inline: auto; text-align: center;
+  background: var(--cream); padding: clamp(2.5rem, 6vw, 4rem) clamp(1.5rem, 5vw, 4rem);
+  border: 1px solid var(--gold); outline: 1px solid var(--gold); outline-offset: -10px;
+  border-radius: 6px; box-shadow: 0 20px 50px rgba(47, 36, 51, 0.12);
+}
+.menu-card__sub { color: var(--muted); font-style: italic; }
+.menu-card__list { list-style: none; padding: 0; margin: 2rem 0 2.25rem; font-family: var(--serif); font-weight: 300; font-size: clamp(1.25rem, 2.2vw, 1.6rem); color: var(--plum-dark); }
+.menu-card__list li { padding: 0.55rem 0; }
+.menu-card__list li + li::before { content: ""; display: block; width: 90px; height: 14px; margin: 0 auto 0.6rem; background: url("/images/ornament.svg") center / contain no-repeat; opacity: 0.8; }
+
+/* Medallions (scalloped badges) */
+.medallions { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); text-align: center; }
+.medallion p { color: var(--muted); }
+.medallion__badge {
+  display: grid; place-items: center; width: 112px; height: 112px; margin: 0 auto 1.5rem;
+  font-family: var(--serif); font-style: italic; font-weight: 300; font-size: 1.2rem; color: var(--plum-dark);
+  background: radial-gradient(circle, var(--blush) 52%, var(--white) 53%, var(--white) 57%, transparent 58%),
+              repeating-conic-gradient(var(--stripe) 0 7.5deg, var(--blush-deep) 7.5deg 15deg);
+  border-radius: 50%;
+  outline: 1px solid var(--gold); outline-offset: 5px;
+}
+@media (max-width: 860px) { .medallions { grid-template-columns: 1fr; } }
+
+/* Scalloped top edge on a section */
+.section--scalloped { position: relative; }
+.section--scalloped::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: var(--scallop);
+  background: radial-gradient(circle at 50% 100%, var(--blush) calc(var(--scallop) - 0.5px), transparent var(--scallop)) 0 0 / calc(var(--scallop) * 2) var(--scallop) repeat-x;
+}
+
+/* Photo vitrine: alternating ovals and arches, symmetrical */
+.vitrine { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1rem, 3vw, 2.25rem); align-items: center; }
+.vitrine__item { display: block; padding: 8px; background: var(--white); border: 1px solid var(--gold); }
+.vitrine__item img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: transform 0.6s ease; }
+.vitrine__item:nth-child(odd), .vitrine__item:nth-child(odd) img { border-radius: 50%; }
+.vitrine__item:nth-child(even), .vitrine__item:nth-child(even) img { border-radius: 999px 999px 8px 8px; }
+.vitrine__item { overflow: hidden; }
+.vitrine__item:hover img { transform: scale(1.04); }
+@media (max-width: 760px) { .vitrine { grid-template-columns: repeat(2, 1fr); } }
+
+/* Doily card (review) with a pearl border */
+.doily-card {
+  position: relative; max-width: 760px; margin-inline: auto; text-align: center;
+  padding: clamp(2.5rem, 6vw, 4rem) clamp(1.5rem, 6vw, 4.5rem);
+  background: var(--white); border-radius: 50% / 22%;
+  border: 1px solid var(--gold);
+}
+.doily-card::before { content: ""; position: absolute; inset: -14px; border-radius: 50% / 22%; border: 5px dotted var(--blush-deep); pointer-events: none; }
+.doily-card blockquote { margin: 0; font-family: var(--serif); font-weight: 300; font-size: clamp(1.3rem, 2.3vw, 1.75rem); line-height: 1.45; color: var(--plum-dark); }
+.doily-card cite { display: block; margin-top: 1.25rem; font-style: normal; font-size: var(--fs-small); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+/* Mint section with cake-box labels for towns */
+.section--mint { background: var(--mint); }
+.labels { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; }
+.label-tag {
+  display: grid; place-items: center; align-content: center; width: 210px; height: 128px; text-decoration: none;
+  background: var(--cream); border-radius: 50%; border: 1px solid var(--gold);
+  outline: 1px dashed var(--gold); outline-offset: -9px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.label-tag:hover { transform: rotate(-2deg) translateY(-3px); box-shadow: 0 10px 24px rgba(47, 36, 51, 0.12); }
+.label-tag strong { font-family: var(--serif); font-weight: 300; font-size: 1.5rem; color: var(--plum-dark); line-height: 1.1; }
+.label-tag span { font-size: var(--fs-small); font-style: italic; color: var(--muted); }
+
+/* Journal cards with arched images */
+.post-grid--vintage .post-card__media { border-radius: 999px 999px var(--radius) var(--radius); }
+.post-grid--vintage .post-card { text-align: center; align-items: center; }
+
+@media (max-width: 760px) {
+  .cameos { grid-template-columns: 1fr 1.5fr 1fr; gap: 0.6rem; }
+  .cameo { padding: 5px; }
+  .cameo::before { inset: -7px; border-width: 3px; }
+  .cameo--main .ribbon { font-size: 0.8rem; padding: 0.4rem 1.4rem; }
+  .awning { height: 36px; }
+  .section--doily .narrow { border-radius: 120px 120px var(--radius) var(--radius); width: min(100% - 2 * var(--gap) - 24px, var(--measure)); }
+}
