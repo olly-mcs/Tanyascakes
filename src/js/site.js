@@ -89,3 +89,50 @@
     document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("is-visible"); });
   }
 })();
+
+// Card slider (home "Sweet things"): arrows, mouse drag, and the right-hand fade turned off at the end.
+document.querySelectorAll("[data-slider]").forEach((slider) => {
+  const track = slider.querySelector("[data-slider-track]");
+  const prev = slider.querySelector("[data-slider-prev]");
+  const next = slider.querySelector("[data-slider-next]");
+  const step = () => {
+    const item = track.querySelector(".slider__item");
+    return item ? item.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0) : 300;
+  };
+  const update = () => {
+    const end = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    slider.classList.toggle("is-end", end);
+    if (prev) prev.disabled = track.scrollLeft <= 4;
+    if (next) next.disabled = end;
+  };
+  prev && prev.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" }));
+  next && next.addEventListener("click", () => track.scrollBy({ left: step(), behavior: "smooth" }));
+  track.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+
+  // Drag with a mouse (touch screens scroll natively)
+  let startX = 0, startScroll = 0, moved = false, down = false;
+  track.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    down = true; moved = false; startX = e.clientX; startScroll = track.scrollLeft;
+  });
+  window.addEventListener("pointermove", (e) => {
+    if (!down) return;
+    const dx = e.clientX - startX;
+    if (!moved && Math.abs(dx) > 5) { moved = true; track.classList.add("is-dragging"); }
+    if (moved) track.scrollLeft = startScroll - dx;
+  });
+  window.addEventListener("pointerup", () => {
+    if (!down) return;
+    down = false;
+    if (moved) {
+      track.classList.remove("is-dragging");
+      // settle on the nearest card
+      const s = step();
+      track.scrollTo({ left: Math.round(track.scrollLeft / s) * s, behavior: "smooth" });
+      // swallow the click that follows a drag
+      track.addEventListener("click", (ev) => ev.preventDefault(), { capture: true, once: true });
+    }
+  });
+});

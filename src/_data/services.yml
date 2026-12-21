@@ -114,8 +114,8 @@
   points:
     - title: Wedding cupcakes
       text: In your colours and flavours, on their own or alongside a smaller cutting cake.
-    - title: Postal boxes
-      text: Set boxes for dates such as Mother's Day, or completely personalised ones.
+    - title: Cookies & brownies
+      text: NYC-style cookies, brownies and cakesicles, on their own or as part of a dessert table.
     - title: Celebrations
       text: Birthdays, anniversaries and everything in between.
   galleryTitle: "Cupcakes and treats I've baked"
@@ -141,7 +141,7 @@
   faqPlaceholder: true
   faqs:
     - q: Do you send treats by post?
-      a: I don't post full cakes, but I do offer postal boxes. There are set boxes for dates such as Mother's Day, or completely personalised ones. Get in touch for details.
+      a: "I don't post full cakes, but I do offer [postal boxes](/postal-treat-boxes/). There are set boxes for dates such as Mother's Day, or completely personalised ones."
     - q: Can my cupcakes match my wedding colours?
       a: Yes. Colours, flavours and decorations are all chosen around you.
     - q: Do you make allergen-free cupcakes?
@@ -150,3 +150,136 @@
       a: "[Tanya to confirm: the minimum number of cupcakes per order.]"
     - q: How long do the treats keep?
       a: "[Tanya to confirm: how long cupcakes and postal treats stay fresh, and how to store them.]"
+
+- slug: celebration-cakes
+  navTitle: Celebration cakes
+  seo:
+    title: "Birthday & Celebration Cakes Dorset | Tanya's Patisserie"
+    description: "Bespoke birthday and celebration cakes baked from scratch in Blandford, Dorset. Lambeth hearts, drip cakes and more, with vegan and allergen-friendly options."
+  title: Celebration cakes
+  lead: "Birthdays, anniversaries and everything in between. Every cake is baked from scratch and decorated by hand."
+  image: /images/bakes/pink-heart-birthday-cake.jpg
+  imageAlt: "Pink vintage heart cake with ruffled piping and \"Happy Birthday\" written on top"
+  illustration: heart-cutter
+  introTitle: Sweet treats for all sorts of occasions
+  intro: |-
+    Now I bake sweet treats for all sorts of occasions, cater for weddings, and still send deliciousness through the post.
+
+    All my orders are custom made, so tell me what you're celebrating and what you love, and I'll suggest ideas to suit you.
+  points:
+    - title: Vintage Lambeth
+      text: Ruffles, pearls and piping, in heart or round shapes, in your colours.
+    - title: Made from scratch
+      text: Every cake is baked from scratch and hand decorated by me.
+    - title: Allergen-friendly
+      text: Vegan, gluten free, nut free and more, so nobody misses out.
+  galleryTitle: Celebration cakes I've baked
+  photos:
+      - image: /images/bakes/pink-heart-birthday-cake.jpg
+        alt: "Pink vintage heart cake with ruffled piping and \"Happy Birthday\" written on top"
+      - image: /images/bakes/purple-heart-lambeth-cake.jpg
+        alt: "Lilac heart-shaped cake with cream ruffled Lambeth piping"
+      - image: /images/bakes/thirtieth-birthday-cake.jpg
+        alt: "Ivory buttercream birthday cake with pearls, pink roses and a \"thirty\" topper"
+      - image: /images/bakes/fortieth-birthday-cake.jpg
+        alt: "Tall blush birthday cake with pearls, sugar flowers and a gold \"40\" topper"
+      - image: /images/bakes/biscuit-drip-cake.jpg
+        alt: "Vanilla buttercream cake with a chocolate drip, topped with biscuits and buttercream rosettes"
+      - image: /images/bakes/first-birthday-car-cake.jpg
+        alt: "First birthday cake with a toy car, tyres and a number one topper"
+  faqPlaceholder: true
+  faqs:
+    - q: How far in advance do I need to order?
+      a: Ideally as far in advance as possible, especially if you need a specific date. If I have a slot free, though, I'll always try to fit you in at short notice.
+    - q: Do you have a price list?
+      a: As every bake is bespoke, I don't have a set price list. I give a personal quote for each order, so you pay for your cake rather than a standard fee.
+    - q: Can you deliver my cake?
+      a: Yes. Delivery is priced by distance from Blandford, Dorset. Collection from Blandford is also available.
+    - q: What sizes do your cakes come in?
+      a: "[Tanya to confirm: the cake sizes offered and roughly how many portions each serves.]"
+
+- slug: postal-treat-boxes
+  navTitle: Postal treat boxes
+  seo:
+    title: "Postal Treat Boxes UK | Cupcakes & Treats by Post | Tanya's Patisserie"
+    description: "Postal treat boxes from Tanya's Patisserie in Dorset: set boxes for dates such as Mother's Day, or completely personalised ones, sent through the post."
+  title: Postal treat boxes
+  lead: "Deliciousness through the post. Set boxes for dates such as Mother's Day, or completely personalised ones."
+  image: /images/bakes/treat-postal-box.jpg
+  imageAlt: "Postal treat box with cookies, cakesicles and heart-shaped bakes"
+  illustration: star-cutter
+  introTitle: Where it all started
+  intro: |-
+    When 2020 hit and we were all locked inside our houses, I still wanted to spread joy through baked goods. That's how the postal boxes were born, and from them, Tanya's Patisserie!
+
+    I don't post full cakes, but I do offer postal boxes. I occasionally offer boxes for occasions such as Valentine's Day, but all my orders are custom made.
+  points:
+    - title: Set boxes
+      text: "Boxes for dates such as Mother's Day and Valentine's Day."
+    - title: Personalised boxes
+      text: Completely personalised, with the treats and colours you choose.
+    - title: Allergen-friendly
+      text: Vegan, gluten free, nut free and more, so anyone can enjoy a box.
+  galleryTitle: Boxes I've sent
+  photos:
+      - image: /images/bakes/treat-postal-box.jpg
+        alt: "Postal treat box with cookies, cakesicles and heart-shaped bakes"
+      - image: /images/bakes/christmas-postal-box.jpg
+        alt: "Christmas postal treat box with festive cupcakes, cookies and marshmallows"
+      - image: /images/bakes/cupcake-box-buttercream-flowers.jpg
+        alt: "Box of six cupcakes with piped buttercream flowers and chocolate swirls"
+      - image: /images/bakes/floral-cupcake-box.jpg
+        alt: "Box of six cupcakes in pink and yellow buttercream with sugar flowers and pearls"
+      - image: /images/bakes/puppy-cupcake-box.jpg
+        alt: "Box of six puppy-face cupcakes"
+  faqPlaceholder: true
+  faqs:
+    - q: Where do you post to?
+      a: "[Tanya to confirm: which areas postal boxes can be sent to, and the postage cost.]"
+    - q: What's in a box?
+      a: "[Tanya to confirm: the usual contents of a set box, and how personalised boxes are chosen.]"
+    - q: How long do the treats keep?
+      a: "[Tanya to confirm: how long the treats stay fresh after arriving, and how to store them.]"
+    - q: Can I add a message?
+      a: "[Tanya to confirm: whether a gift message can be included.]"
+
+- slug: allergen-friendly-cakes
+  navTitle: Allergen-friendly bakes
+  seo:
+    title: "Vegan, Gluten-Free & Allergen-Friendly Cakes Dorset | Tanya's Patisserie"
+    description: "Vegan, gluten-free, nut-free and allergen-friendly cakes, cupcakes and dessert tables, baked from scratch in Blandford, Dorset, by a baker with food allergies herself."
+  title: Allergen-friendly bakes
+  lead: "Vegan, gluten free, nut free and many more, so every guest can enjoy a sweet treat."
+  image: /images/bakes/carrot-cake-cupcakes.jpg
+  imageAlt: "Carrot cake cupcakes with cream cheese frosting and purple heart decorations"
+  illustration: flour
+  introTitle: Everyone's invited
+  intro: |-
+    As someone with food allergies myself, I make sure that anyone with allergies and dietary needs can enjoy tasty treats too.
+
+    Please make any allergies clear when you ask for a quote, so I can make every necessary accommodation.
+  points:
+    - title: Vegan
+      text: Cakes, cupcakes and treats made without animal products.
+    - title: Gluten free
+      text: Gluten-free bakes that taste every bit as good.
+    - title: Nut free and more
+      text: Tell me about any allergies and I'll make every necessary accommodation.
+  galleryTitle: Bakes everyone can enjoy
+  photos:
+      - image: /images/bakes/carrot-cake-cupcakes.jpg
+        alt: "Carrot cake cupcakes with cream cheese frosting and purple heart decorations"
+      - image: /images/bakes/raspberry-cupcakes.jpg
+        alt: "Cupcakes topped with whipped frosting and fresh raspberries"
+      - image: /images/bakes/pastel-swirl-cupcakes.jpg
+        alt: "Twelve cupcakes with pink and mint swirled buttercream"
+  faqPlaceholder: true
+  faqs:
+    - q: Which allergies can you cater for?
+      a: Vegan, gluten free, nut free and many more. Please make any allergies clear when you ask for a quote, so I can make every necessary accommodation.
+    - q: Can a whole wedding be allergen-friendly?
+      a: Yes. Cakes, cupcakes and dessert tables can all be made to suit your guests' dietary needs.
+    - q: Is your kitchen free from allergens?
+      a: "[Tanya to confirm: how cross-contamination is managed, and whether the kitchen handles nuts or gluten.]"
+    - q: Do vegan and gluten-free bakes cost more?
+      a: "[Tanya to confirm: whether allergen-friendly bakes are priced differently.]"

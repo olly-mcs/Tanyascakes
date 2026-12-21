@@ -315,18 +315,10 @@ content:
             fields:
               - { name: title, component: heading }
               - { name: lead, label: Intro, type: text }
-              - { name: linkText, label: Link text on each card, type: string }
-              - name: items
-                label: Cards
-                type: object
-                list:
-                  collapsible: { collapsed: true, summary: "{title}" }
-                fields:
-                  - { name: title, type: string }
-                  - { name: text, type: text }
-                  - { name: image, component: bakePhoto }
-                  - { name: alt, label: Photo description, type: string }
-                  - { name: link, type: string, description: "Page it links to, e.g. /wedding-cakes/" }
+              - name: linkText
+                label: Link text on each card
+                type: string
+                description: The cards come from "What I bake" (each page's main photo, name and intro).
           - name: values
             label: Three badges
             type: object

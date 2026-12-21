@@ -25,9 +25,14 @@
     <div>
       <h2 class="site-footer__title">Explore</h2>
       <ul>
-        {%- for s in services %}<li><a href="/{{ s.slug }}/">{{ s.navTitle }}</a></li>{% endfor %}
         {%- for item in site.nav %}<li><a href="{{ item.url }}">{{ item.text }}</a></li>{% endfor %}
         <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="site-footer__title">What I bake</h2>
+      <ul>
+        {%- for s in services %}<li><a href="/{{ s.slug }}/">{{ s.navTitle }}</a></li>{% endfor %}
       </ul>
     </div>
     <div>

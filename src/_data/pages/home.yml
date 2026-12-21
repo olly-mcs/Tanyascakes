@@ -26,22 +26,6 @@ treats:
   title: Sweet things for your special day
   linkText: Find out more
   lead: "From semi-naked rustic cakes to vintage Lambeth cakes, from chocolate cupcakes to NYC-style cookies, there's a wide variety to choose from."
-  items:
-    - title: Wedding cakes
-      text: Classic tiers, semi-naked and rustic, or vintage Lambeth piping. Buttercream cakes designed around you and your day.
-      image: /images/bakes/lavender-wedding-cake-table.jpg
-      alt: Tall lavender marbled wedding cake with a Happily Ever After topper on a log slice
-      link: /wedding-cakes/
-    - title: Dessert tables
-      text: Brownies, cookies, cakesicles and more, laid out as a relaxed dessert buffet for your guests to help themselves.
-      image: /images/bakes/love-and-cake-dessert-table.jpg
-      alt: Wedding dessert table with brownies and a small tiered cake
-      link: /dessert-tables/
-    - title: Cupcakes & treats
-      text: Cupcakes a plenty, in your colours and flavours. Perfect on their own, or alongside a smaller cutting cake.
-      image: /images/bakes/baileys-wedding-cupcakes.jpg
-      alt: Baileys cupcakes with purple buttercream and gold hearts
-      link: /cupcakes-and-treats/
 values:
   title: "Bespoke, inclusive and delicious"
   items:

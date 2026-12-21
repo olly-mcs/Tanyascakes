@@ -21,7 +21,7 @@ npm run build
 | Gallery photos (My Bakes page, home page "featured") | `src/_data/bakes.yml` + photos in `src/images/bakes/` |
 | FAQs (FAQ page, with FAQ search data) | `src/_data/faqs.yml` |
 | Reviews (Reviews page; the first also shows on the home page) | `src/_data/reviews.yml` |
-| What I bake landing pages (`/wedding-cakes/`, `/dessert-tables/`, `/cupcakes-and-treats/`) | `src/_data/services.yml`, template `src/services.njk` (their FAQs are drafts for Tanya to confirm) |
+| What I bake landing pages (wedding cakes, dessert tables, cupcakes & treats, celebration cakes, postal treat boxes, allergen-friendly bakes) | `src/_data/services.yml`, template `src/services.njk`. Their FAQs are drafts for Tanya to confirm. They also feed the home page slider and the footer's "What I bake" column |
 | Local landing pages (`/wedding-cakes-<slug>/`) | `src/_data/areas.yml`, template `src/areas.njk` |
 | Blog posts (`/blog/<file>/`; old `/inspiration/` links redirect) | `src/blog/*.md` (shared settings in `blog.11tydata.js`) |
 | Page layout, meta tags | `src/_includes/layouts/base.njk` |

@@ -37,21 +37,27 @@ journalStrip: true
   </div>
 </section>
 
-<section class="section">
+<section class="section section--slider">
   <div class="container">
-    <div class="section-head reveal">
+    <div class="section-head section-head--left reveal">
       <h2>{{ h.treats.title | inline | safe }}</h2>
       <p class="lead">{{ h.treats.lead }}</p>
     </div>
-    <div class="treats">
-      {%- for t in h.treats.items %}
-      <a class="treat reveal" href="{{ t.link or '/my-bakes/' }}">
-        <span class="treat__frame"><img src="{{ t.image }}" alt="{{ t.alt }}" sizes="(max-width: 860px) 90vw, 30vw"></span>
-        <h3>{{ t.title }}</h3>
-        <p>{{ t.text }}</p>
-        <span class="treat__more">{{ h.treats.linkText or "Find out more" }}</span>
-      </a>
-      {%- endfor %}
+    <div class="slider reveal" data-slider>
+      <div class="slider__controls">
+        <button type="button" class="slider__arrow" data-slider-prev aria-label="Previous">&larr;</button>
+        <button type="button" class="slider__arrow" data-slider-next aria-label="Next">&rarr;</button>
+      </div>
+      <div class="slider__track" data-slider-track>
+        {%- for svc in services %}
+        <a class="treat slider__item" href="/{{ svc.slug }}/">
+          <span class="treat__frame"><img src="{{ svc.image }}" alt="{{ svc.imageAlt }}" sizes="(max-width: 760px) 75vw, 300px" draggable="false"></span>
+          <h3>{{ svc.navTitle }}</h3>
+          <p>{{ svc.lead }}</p>
+          <span class="treat__more">{{ h.treats.linkText or "Find out more" }}</span>
+        </a>
+        {%- endfor %}
+      </div>
     </div>
   </div>
 </section>
