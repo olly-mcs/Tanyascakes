@@ -565,3 +565,15 @@ p { margin: 0 0 1.1em; }
 .review-modal cite { font-style: normal; font-size: var(--fs-small); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .review-modal__close { position: absolute; top: 0.6rem; right: 0.6rem; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--white); color: var(--plum-dark); font-size: 1.4rem; cursor: pointer; z-index: 1; }
 @media (max-width: 700px) { .review-modal__grid { grid-template-columns: 1fr; } .review-modal__grid img { aspect-ratio: 3 / 2; height: auto; } }
+
+/* Hand-drawn doodles (whisk and rolling pin, echoing the logo). Decorative only: use sparingly. */
+.doodle { display: block; height: auto; pointer-events: none; user-select: none; }
+.section--doily .narrow { position: relative; }
+.doodle--welcome { position: absolute; top: 2.5rem; right: -2.75rem; width: 150px; transform: rotate(-32deg); }
+.cta-band .container { position: relative; }
+.doodle--cta { position: absolute; top: -2.55rem; left: 50%; width: 170px; transform: translateX(-50%) rotate(-4deg); }
+.doodle--contact { width: 130px; margin: 0 0 1rem; transform: rotate(-12deg); }
+.doodle--404 { width: 190px; margin: 0 auto 1.5rem; transform: rotate(-8deg); }
+@media (max-width: 760px) {
+  .doodle--welcome { width: 96px; top: 1rem; right: -0.75rem; }
+}
