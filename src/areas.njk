@@ -20,8 +20,12 @@ eleventyComputed:
         <a class="button button--ghost" href="/my-bakes/">See my bakes</a>
       </div>
     </div>
-    <div class="page-head__media">
-      <img src="/images/bakes/{{ area.image }}" alt="{{ area.imageAlt }}" sizes="(max-width: 860px) 90vw, 40vw" loading="eager">
+    <div class="cake-stack" role="group" aria-label="Three of my bakes stacked like a three-tier cake">
+      {%- set t = area.tiers %}
+      <div class="cake-stack__tier cake-stack__tier--top"><img src="/images/bakes/{{ t[2].image }}" alt="{{ t[2].alt }}" sizes="(max-width: 860px) 45vw, 18vw" loading="eager"></div>
+      <div class="cake-stack__tier cake-stack__tier--middle"><img src="/images/bakes/{{ t[1].image }}" alt="{{ t[1].alt }}" sizes="(max-width: 860px) 65vw, 26vw" loading="eager"></div>
+      <div class="cake-stack__tier cake-stack__tier--bottom"><img src="/images/bakes/{{ t[0].image }}" alt="{{ t[0].alt }}" sizes="(max-width: 860px) 88vw, 36vw" loading="eager"></div>
+      <div class="cake-stack__stand" aria-hidden="true"></div>
     </div>
   </div>
 </section>
