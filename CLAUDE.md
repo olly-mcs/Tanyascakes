@@ -44,6 +44,8 @@ Photos marked "onethousandwords" in `bakes.yml` are by that photographer: keep t
 This is a sample build. Lorem ipsum copy and the sample reviews carry a visible "Placeholder copy" tag
 (`src/_includes/placeholder-tag.njk`). Find them with `grep -rn "placeholder" src`.
 Before launch: replace them, delete `placeholder: true` from reviews and posts, then set `showPlaceholderTags: false` in `site.js`.
+
+
 The legal pages are drafts with [square-bracket] gaps for Tanya to fill in, plus a "Draft for review" note to remove.
 
 ## Contact form

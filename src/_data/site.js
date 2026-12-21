@@ -20,4 +20,7 @@ export default {
   ],
   // Small "Placeholder" tags on lorem ipsum copy and sample reviews. Set to false only once all are replaced.
   showPlaceholderTags: true,
+  // Keeps the whole site out of Google while it's a sample. Set to false at launch.
+  // Adds a noindex meta tag to every page and an X-Robots-Tag header to every file (see src/_headers.njk).
+  noindex: true,
 };

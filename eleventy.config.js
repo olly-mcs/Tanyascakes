@@ -9,7 +9,6 @@ export default function (eleventyConfig) {
   for (const dir of ["css", "js", "fonts", "images"]) {
     eleventyConfig.addPassthroughCopy(`src/${dir}`);
   }
-  eleventyConfig.addPassthroughCopy({ "src/robots.txt": "robots.txt" });
 
   // Every <img> gets resized and converted to WebP automatically at build time.
   // Add eleventy:ignore to an <img> to skip this (the logo uses it to keep its transparency).

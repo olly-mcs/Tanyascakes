@@ -1,0 +1,9 @@
+---
+permalink: /_headers
+eleventyExcludeFromCollections: true
+---
+{%- if site.noindex %}
+# Sample site: keep every page, image and file out of search engines (site.noindex in src/_data/site.js)
+/*
+  X-Robots-Tag: noindex, nofollow
+{%- endif %}

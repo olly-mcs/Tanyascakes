@@ -1,0 +1,12 @@
+---
+permalink: /robots.txt
+eleventyExcludeFromCollections: true
+---
+# Crawling stays allowed on purpose: search engines must be able to read the noindex tags
+# and headers. Blocking them here would stop them seeing the noindex.
+User-agent: *
+Allow: /
+{%- if not site.noindex %}
+
+Sitemap: {{ site.url }}/sitemap.xml
+{%- endif %}
