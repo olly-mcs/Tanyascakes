@@ -2,13 +2,13 @@
 # edged with a flat band of lilac icing. Flat colours, no shading. Drawn 1:1 in px and anchored to the
 # left of the screen (see .icing-drip in site.css).
 # Run: python3 scripts/icing-drip.py > src/images/icing-drip.svg
-W, H = 2600, 150
+W, H = 2600, 180
 CREAM, ICING = "#fcf8f2", "#e6bfe2"
 
 # Where the bottom of the cream sits (x, y). Few points, big differences = fewer, bolder hills and dips.
-CREAM_PTS = [(-80, 44), (0, 50), (300, 10), (650, 106), (1010, 24), (1400, 122), (1760, 28), (2100, 104), (2420, 14), (2680, 64)]
+CREAM_PTS = [(-80, 40), (0, 46), (210, 12), (440, 92), (650, 30), (880, 150), (1090, 20), (1300, 82), (1510, 8), (1760, 136), (2010, 34), (2250, 100), (2480, 14), (2680, 60)]
 # How thick the lilac edge is at those same points (it swells and thins a little, like poured icing).
-BAND = [13, 13, 10, 18, 11, 20, 12, 17, 10, 13]
+BAND = [13, 13, 10, 16, 11, 21, 10, 15, 9, 20, 11, 17, 10, 13]
 
 def smooth(pts):
     """Catmull-Rom spline through the points, as cubic Bezier commands."""
