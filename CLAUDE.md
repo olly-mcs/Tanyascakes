@@ -97,3 +97,4 @@ Any analytics must load only inside `loadOptionalScripts()` in `src/js/site.js`,
 - On scroll the header slides away and returns as a centred pill (`is-pill`, set in `src/js/site.js`; styles under "Header on scroll" in `site.css`). The icing drip only shows on the full header at the top of the page.
 - The FAQs scales are animated (`src/_includes/illo-scales.njk`): three layers in `src/images/illustrations/scales/` (body, needle, bowl). Hover, or tap on phones, presses the bowl and swings the needle.
 - The About page stand mixer shakes its bowl on hover or tap (`src/_includes/illo-mixer.njk`, layers in `src/images/illustrations/mixer/`).
+- `site.clientPreview: true` switches off every link on the home page (for sending the client a single-page preview). Set it to `false` to go live. Placeholder tags are hidden with `showPlaceholderTags: false`.

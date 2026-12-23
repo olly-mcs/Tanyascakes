@@ -644,6 +644,10 @@ content:
       - name: icingDrip
         label: Icing drip under the menu
         type: boolean
+      - name: clientPreview
+        label: Client preview (home page links switched off)
+        type: boolean
+        description: Turns every link on the home page off, so the page can be shared on its own. Switch off to go live.
       - name: showPlaceholderTags
         label: Show "Placeholder" tags
         type: boolean

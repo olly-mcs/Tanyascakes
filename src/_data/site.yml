@@ -40,6 +40,8 @@ logoStyle: single
 # Glossy icing drip under the top navigation.
 icingDrip: true
 # Small "Placeholder" tags on lorem ipsum copy and sample reviews. Turn off once all are replaced.
-showPlaceholderTags: true
+showPlaceholderTags: false
+# Client preview: the home page has no working links, so it can be shared without the client clicking around.
+clientPreview: true
 # Keeps the whole site out of Google while it's a sample. Turn off at launch.
 noindex: true

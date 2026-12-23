@@ -1,5 +1,15 @@
 // Tanya's Patisserie: small progressive enhancements. Everything works without JavaScript.
 (function () {
+  // Client preview: switch every link on the home page off (site.clientPreview)
+  if (document.body.classList.contains("preview-lock")) {
+    document.querySelectorAll("a[href]").forEach(function (a) {
+      if (a.classList.contains("skip-link")) return;
+      a.removeAttribute("href");
+      a.setAttribute("aria-disabled", "true");
+    });
+    document.addEventListener("click", function (e) { if (e.target.closest("a")) e.preventDefault(); }, true);
+  }
+
   // Mobile menu
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.getElementById("site-nav");

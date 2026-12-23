@@ -723,3 +723,7 @@ p { margin: 0 0 1.1em; }
 .site-header--icing:not(.is-pill) .site-header__inner { padding-block: 0.3rem; }
 .site-header--icing:not(.is-pill) .site-logo img { width: 66px; }
 @media (max-width: 960px) { .site-header--icing:not(.is-pill) .site-logo img { width: 56px; } }
+
+/* Client preview (site.clientPreview): links on the home page do nothing */
+.preview-lock a { pointer-events: none; cursor: default; }
+.preview-lock .skip-link { pointer-events: auto; }

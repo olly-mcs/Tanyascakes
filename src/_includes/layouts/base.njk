@@ -29,7 +29,7 @@
   {% include "schema.njk" %}
   {%- if noindex or site.noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
 </head>
-<body class="{{ bodyClass }}">
+<body class="{{ bodyClass }}{% if site.clientPreview and pageKey == 'home' %} preview-lock{% endif %}">
   <a class="skip-link" href="#main">Skip to content</a>
   {% include "header.njk" %}
   <main id="main">
