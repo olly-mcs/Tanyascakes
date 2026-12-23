@@ -291,6 +291,14 @@ content:
               - { name: lead, label: Intro, type: text }
               - { name: button, label: Main button, type: string }
               - { name: secondButton, label: Second button, type: string }
+              - name: textSide
+                label: Text side
+                type: select
+                description: Put the words on the side of the photo with the least going on.
+                options:
+                  values:
+                    - { value: left, label: Left }
+                    - { value: right, label: Right }
               - name: image
                 label: Background photo
                 type: image

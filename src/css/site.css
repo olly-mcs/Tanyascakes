@@ -675,3 +675,16 @@ p { margin: 0 0 1.1em; }
   .site-header.is-pill .site-nav { top: calc(100% + 0.5rem); left: 0; right: 0; border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 16px 36px -16px rgba(63, 20, 84, 0.4); }
   .site-header.is-pill .site-nav .button { border-radius: 999px; }
 }
+
+/* Hero with the words on the right (pages.home.hero.textSide: right), for photos with the subject on the left */
+.hero-full--right .hero-full__content { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
+.hero-full--right .hero-full__content .button-row { justify-content: flex-end; }
+.hero-full--right .hero-full__img, .hero-full--right picture img { object-position: 30% 35%; }
+.hero-full--right::after { background: linear-gradient(270deg, rgba(36, 12, 48, 0.8) 0%, rgba(36, 12, 48, 0.5) 42%, rgba(36, 12, 48, 0) 70%), linear-gradient(0deg, rgba(36, 12, 48, 0.45), rgba(36, 12, 48, 0) 40%); }
+@media (max-width: 760px) {
+  .hero-full--right .hero-full__content { align-items: flex-start; text-align: left; }
+  .hero-full--right .hero-full__content .button-row { justify-content: flex-start; }
+  .hero-full--right .hero-full__img, .hero-full--right picture img { object-position: 28% 30%; }
+  .hero-full--right::after { background: linear-gradient(0deg, rgba(36, 12, 48, 0.9) 0%, rgba(36, 12, 48, 0.62) 45%, rgba(36, 12, 48, 0) 72%); }
+  .hero-full--right .hero-full__content { padding-top: 14rem; }
+}

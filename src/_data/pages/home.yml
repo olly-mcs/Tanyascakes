@@ -9,12 +9,13 @@ hero:
   lead: "Classic tiers, cupcakes a plenty or a full dessert buffet. Every bake is made from scratch and decorated by hand in Blandford, Dorset, with vegan and allergen-friendly options so every guest can enjoy a sweet treat."
   button: "Let's talk cake"
   secondButton: "See my bakes"
+  image: /images/about/tanya-dessert-table.jpg
+  alt: Tanya in a blue dress arranging mini cheesecakes and brownies on a wedding dessert table
+  credit: onethousandwords
+  textSide: right
+welcome:
   image: /images/hero/semi-naked-wedding-cake-wide.jpg
   alt: Semi-naked wedding cake dressed with fresh flowers and greenery
-  credit: onethousandwords
-welcome:
-  image: /images/about/tanya-portrait.jpg
-  alt: Tanya arranging bakes on a wedding dessert table
   title: "Hello, I'm Tanya"
   text: |-
     I've loved baking ever since my grandma let me help with our family Christmas cookies, even if more flour went on the floor than in the bowl. What started as treats for friends became postal boxes in 2020, and then Tanya's Patisserie.

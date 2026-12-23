@@ -5,7 +5,7 @@ pageKey: home
 journalStrip: true
 ---
 {%- set h = pages.home %}
-<section class="hero-full">
+<section class="hero-full{% if h.hero.textSide == 'right' %} hero-full--right{% endif %}">
   <img class="hero-full__img" src="{{ h.hero.image }}" alt="{{ h.hero.alt }}" sizes="100vw" eleventy:widths="960,1600,2400" loading="eager" fetchpriority="high">
   <div class="container hero-full__content">
     <h1>{{ h.hero.title | inline | safe }}</h1>
