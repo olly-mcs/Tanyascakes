@@ -3,7 +3,7 @@
 <div class="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie preferences" hidden>
   <p>{{ site.cookieBanner }} <a href="/privacy-policy/#cookies">Read more</a>.</p>
   <div class="cookie-banner__actions">
-    <button type="button" class="button button--small button--ghost" data-cookie-choice="declined">No thanks</button>
-    <button type="button" class="button button--small" data-cookie-choice="accepted">Accept</button>
+    <button type="button" class="button button--small button--ghost" data-cookie-choice="declined">{{ site.cookieDecline or "No thanks" }}</button>
+    <button type="button" class="button button--small" data-cookie-choice="accepted">{{ site.cookieAccept or "Accept" }}</button>
   </div>
 </div>

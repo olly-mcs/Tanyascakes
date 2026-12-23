@@ -32,7 +32,9 @@ cta:
   button: "Let's talk cake"
 footer:
   text: "Bespoke wedding cakes, cupcakes and dessert tables, baked from scratch in Blandford, Dorset."
-cookieBanner: "I use a few cookies to see how the site is used, so I can make it better. Is that OK?"
+cookieBanner: "Freshly baked cookies, anyone? Sadly not the chocolate chip kind. These just help me see how the site is used, so I can keep improving the recipe. Is that OK?"
+cookieAccept: "Yes, bake them"
+cookieDecline: "I'll pass"
 # Logo: "colour" (original) or "single" (one-colour plum in the header, white in the footer).
 logoStyle: single
 # Glossy icing drip under the top navigation.

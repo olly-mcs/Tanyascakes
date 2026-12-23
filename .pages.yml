@@ -632,6 +632,8 @@ content:
         fields:
           - { name: text, type: text }
       - { name: cookieBanner, label: Cookie banner text, type: text }
+      - { name: cookieAccept, label: Cookie banner 'yes' button, type: string }
+      - { name: cookieDecline, label: Cookie banner 'no' button, type: string }
       - name: logoStyle
         label: Logo style
         type: select
