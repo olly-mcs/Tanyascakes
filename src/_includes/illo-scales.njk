@@ -1,0 +1,7 @@
+{#- Animated kitchen scales: hover (or tap) and the bowl presses down while the needle swings round the dial.
+    Layers live in src/images/illustrations/scales/. Set illoClass before including, as with illo.njk. -#}
+<span class="illo illo-scales{% if illoClass %} {{ illoClass }}{% endif %}" aria-hidden="true">
+  <img class="illo-scales__body" src="/images/illustrations/scales/body.png" alt="" eleventy:ignore>
+  <img class="illo-scales__needle" src="/images/illustrations/scales/needle.png" alt="" eleventy:ignore>
+  <img class="illo-scales__bowl" src="/images/illustrations/scales/bowl.png" alt="" eleventy:ignore>
+</span>

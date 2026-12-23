@@ -38,6 +38,11 @@
     onScroll();
   }
 
+  // Animated scales: a tap weighs on touch screens (hover does it with a mouse)
+  document.querySelectorAll(".illo-scales").forEach(function (el) {
+    el.addEventListener("click", function () { el.classList.toggle("is-weighing"); });
+  });
+
   // Cookie banner. Choice is kept in localStorage as "accepted" or "declined".
   // Optional scripts (e.g. analytics) go in loadOptionalScripts() and only run after "accepted".
   var KEY = "tp-cookie-consent";

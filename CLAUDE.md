@@ -95,3 +95,4 @@ Any analytics must load only inside `loadOptionalScripts()` in `src/js/site.js`,
 - `site.logoStyle` (Site settings in Pages CMS): `single` uses `images/logo-plum.png` in the header and `images/logo-white.png` in the footer; `colour` uses the original `images/logo.png`.
 - `site.icingDrip` turns on the glossy drip under the sticky header (`images/icing-drip.svg`, made by `scripts/icing-drip.py`; change the seed or colour there and copy the output into `src/images/`).
 - On scroll the header slides away and returns as a centred pill (`is-pill`, set in `src/js/site.js`; styles under "Header on scroll" in `site.css`). The icing drip only shows on the full header at the top of the page.
+- The FAQs scales are animated (`src/_includes/illo-scales.njk`): three layers in `src/images/illustrations/scales/` (body, needle, bowl). Hover, or tap on phones, presses the bowl and swings the needle.

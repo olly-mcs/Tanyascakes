@@ -6,7 +6,7 @@ faqSchema: true
 ---
 <section class="page-head page-head--illo">
   <div class="container">
-    {%- set illo = "scales" %}{%- set illoClass = "illo--head" %}{% include "illo.njk" %}
+    {%- set illoClass = "illo--head" %}{% include "illo-scales.njk" %}
     <h1>{{ pages["faqs"].title | inline | safe }}</h1>
     <p class="lead">{{ pages["faqs"].lead }}</p>
   </div>
