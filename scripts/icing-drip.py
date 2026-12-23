@@ -3,26 +3,35 @@
 # screen (see .icing-drip in site.css), so the drip always sits in the left-hand column.
 # Run: python3 scripts/icing-drip.py > src/images/icing-drip.svg
 import math
-W, H = 2600, 84
-P, AMP, BASE, BAND = 150, 7, 12, 12      # wave length, wave height, cream depth, icing thickness
+W, H = 2600, 124
 CREAM, ICING = "#fcf8f2", "#e6bfe2"
-DRIP_X, DRIP_L = 92, 42                   # drip position from the left, and how far it hangs below the band
+DRIP_X, DRIP_L = 96, 58                  # drip position from the left, and how far it hangs below the band
+TAU = 2 * math.pi
 
-def wave(off):
-    return lambda x: BASE + off + AMP * math.sin(2 * math.pi * (x - P / 4) / P)
+def cream(x):
+    # an uneven wave: a few sine waves of different lengths laid over each other
+    return (17 + 8 * math.sin(TAU * x / 290 + 0.6) + 3.2 * math.sin(TAU * x / 127 + 2.1)
+            + 1.1 * math.sin(TAU * x / 61 + 4.0))
+
+def thickness(x):
+    # the icing runs thicker and thinner along the edge, and pools a little around the drip
+    t = 12 + 5.5 * math.sin(TAU * x / 340 + 1.2) + 3.5 * math.sin(TAU * x / 151 + 0.3) + 2 * math.sin(TAU * x / 71 + 5.1)
+    t += 9 * math.exp(-((x - DRIP_X) / 55) ** 2)
+    return max(5, t)
+
+def icing_top(x): return cream(x) - 4
+def icing_bottom(x): return cream(x) + thickness(x)
 
 def band_path(top, bottom):
     xs = range(-30, W + 31, 6)   # run past both edges so the soft blur doesn't round off the ends
-    d = "M0,%.1f " % top(0) + " ".join("L%d,%.1f" % (x, top(x)) for x in xs)
+    d = "M-30,%.1f " % top(-30) + " ".join("L%d,%.1f" % (x, top(x)) for x in xs)
     d += " " + " ".join("L%d,%.1f" % (x, bottom(x)) for x in reversed(xs)) + " Z"
     return d
 
-cream = wave(0)
-icing_top, icing_bottom = wave(-4), wave(BAND)
 cream_d = "M-30,-2 L%d,-2 " % (W + 30) + " ".join("L%d,%.1f" % (x, cream(x)) for x in range(W + 30, -31, -6)) + " Z"
-yb = icing_bottom(DRIP_X) - 4
-stem, rx = 13, 8.2
-ry = rx * 1.4
+yb = icing_bottom(DRIP_X) - 6
+stem, rx = 17, 11
+ry = rx * 1.3
 cy = icing_bottom(DRIP_X) + DRIP_L - ry
 
 print(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
@@ -56,8 +65,8 @@ print(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{
   </defs>
   <g filter="url(#icing)">
     <path d="{band_path(icing_top, icing_bottom)}"/>
-    <rect x="{DRIP_X - stem / 2:.1f}" y="{yb:.1f}" width="{stem}" height="{cy - yb:.1f}" rx="{stem / 2}"/>
-    <ellipse cx="{DRIP_X}" cy="{cy:.1f}" rx="{rx}" ry="{ry:.1f}"/>
+    <path d="M{DRIP_X - stem / 2 - 7:.1f},{yb:.1f} Q{DRIP_X - stem / 2:.1f},{yb + 8:.1f} {DRIP_X - stem / 2 + 1:.1f},{yb + 22:.1f} L{DRIP_X - stem / 2 + 0.5:.1f},{cy:.1f} L{DRIP_X + stem / 2 - 0.5:.1f},{cy:.1f} L{DRIP_X + stem / 2 - 1:.1f},{yb + 18:.1f} Q{DRIP_X + stem / 2:.1f},{yb + 6:.1f} {DRIP_X + stem / 2 + 9:.1f},{yb:.1f} Z"/>
+    <ellipse cx="{DRIP_X + 0.5}" cy="{cy:.1f}" rx="{rx}" ry="{ry:.1f}"/>
   </g>
   <path d="{cream_d}" fill="{CREAM}" filter="url(#creamEdge)"/>
 </svg>''')
