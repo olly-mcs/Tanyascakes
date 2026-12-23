@@ -1,0 +1,6 @@
+{#- Animated stand mixer: hover (or tap) and the bowl shakes as if the mixer is running.
+    Layers live in src/images/illustrations/mixer/. Set illoClass before including, as with illo.njk. -#}
+<span class="illo illo-mixer{% if illoClass %} {{ illoClass }}{% endif %}" aria-hidden="true">
+  <img class="illo illo-mixer__body" src="/images/illustrations/mixer/body.png" alt="" eleventy:ignore>
+  <img class="illo illo-mixer__bowl" src="/images/illustrations/mixer/bowl.png" alt="" eleventy:ignore>
+</span>
