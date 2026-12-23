@@ -20,23 +20,6 @@ journalStrip: true
   {%- endif %}
 </section>
 
-<section class="section section--lilac welcome">
-  <div class="container welcome__grid">
-    <div class="welcome__media reveal">
-      <img src="{{ h.welcome.image }}" alt="{{ h.welcome.alt }}" sizes="(max-width: 860px) 90vw, 45vw">
-      {%- set illo = "whisk" %}{% set illoClass = "illo--welcome" %}{% include "illo.njk" %}
-    </div>
-    <div class="welcome__text reveal">
-      <h2>{{ h.welcome.title | inline | safe }}</h2>
-      {{ h.welcome.text | md | safe }}
-      {%- if h.welcome.signature %}
-      <p class="signature">{{ h.welcome.signature }}</p>
-      {%- endif %}
-      <a class="text-link" href="/about/">{{ h.welcome.link }}</a>
-    </div>
-  </div>
-</section>
-
 <section class="section section--slider">
   <div class="container">
     <div class="section-head section-head--left reveal">
@@ -61,6 +44,24 @@ journalStrip: true
     </div>
   </div>
 </section>
+
+<section class="section section--lilac welcome welcome--compact">
+  <div class="container welcome__grid">
+    <div class="welcome__media reveal">
+      <img src="{{ h.welcome.image }}" alt="{{ h.welcome.alt }}" sizes="(max-width: 860px) 90vw, 45vw">
+      {%- set illo = "whisk" %}{% set illoClass = "illo--welcome" %}{% include "illo.njk" %}
+    </div>
+    <div class="welcome__text reveal">
+      <h2>{{ h.welcome.title | inline | safe }}</h2>
+      {{ h.welcome.text | md | safe }}
+      {%- if h.welcome.signature %}
+      <p class="signature">{{ h.welcome.signature }}</p>
+      {%- endif %}
+      <a class="text-link" href="/about/">{{ h.welcome.link }}</a>
+    </div>
+  </div>
+</section>
+
 
 <section class="section section--white">
   <div class="container">

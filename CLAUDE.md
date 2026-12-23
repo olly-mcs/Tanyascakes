@@ -89,3 +89,8 @@ Any analytics must load only inside `loadOptionalScripts()` in `src/js/site.js`,
 - Reuse the existing blocks (`page-head`, `split`, `promises`, `cards`, `mosaic`, `prose`, `callout`, `faq`).
 - Target searches: "wedding cake Dorset", "buttercream cakes Dorset", "baker Dorset". Keep titles and descriptions specific.
 - Run `npm run build` before committing, and make sure it passes.
+
+## Logo and icing drip
+
+- `site.logoStyle` (Site settings in Pages CMS): `single` uses `images/logo-plum.png` in the header and `images/logo-white.png` in the footer; `colour` uses the original `images/logo.png`.
+- `site.icingDrip` turns on the glossy drip under the sticky header (`images/icing-drip.svg`, made by `scripts/icing-drip.py`; change the seed or colour there and copy the output into `src/images/`).

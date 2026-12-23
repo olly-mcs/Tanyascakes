@@ -1,7 +1,7 @@
-<header class="site-header">
+<header class="site-header{% if site.icingDrip %} site-header--icing{% endif %}">
   <div class="site-header__inner">
     <a class="site-logo" href="/" aria-label="{{ site.name }}, home">
-      <img src="/images/logo.png" alt="{{ site.name }}" width="674" height="642" eleventy:ignore>
+      <img src="/images/{{ 'logo-plum.png' if site.logoStyle == 'single' else 'logo.png' }}" alt="{{ site.name }}" width="674" height="642" eleventy:ignore>
     </a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
       <span class="nav-toggle__bars" aria-hidden="true"></span>
@@ -16,4 +16,7 @@
       </ul>
     </nav>
   </div>
+  {%- if site.icingDrip %}
+  <img class="icing-drip" src="/images/icing-drip.svg" alt="" aria-hidden="true" eleventy:ignore>
+  {%- endif %}
 </header>

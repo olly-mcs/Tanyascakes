@@ -624,6 +624,16 @@ content:
         fields:
           - { name: text, type: text }
       - { name: cookieBanner, label: Cookie banner text, type: text }
+      - name: logoStyle
+        label: Logo style
+        type: select
+        options:
+          values:
+            - { value: single, label: "Single colour (plum, white in the footer)" }
+            - { value: colour, label: Original colours }
+      - name: icingDrip
+        label: Icing drip under the menu
+        type: boolean
       - name: showPlaceholderTags
         label: Show "Placeholder" tags
         type: boolean

@@ -33,6 +33,10 @@ cta:
 footer:
   text: "Bespoke wedding cakes, cupcakes and dessert tables, baked from scratch in Blandford, Dorset."
 cookieBanner: "I use a few cookies to see how the site is used, so I can make it better. Is that OK?"
+# Logo: "colour" (original) or "single" (one-colour plum in the header, white in the footer).
+logoStyle: single
+# Glossy icing drip under the top navigation.
+icingDrip: true
 # Small "Placeholder" tags on lorem ipsum copy and sample reviews. Turn off once all are replaced.
 showPlaceholderTags: true
 # Keeps the whole site out of Google while it's a sample. Turn off at launch.

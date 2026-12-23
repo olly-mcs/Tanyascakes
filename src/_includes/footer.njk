@@ -19,7 +19,7 @@
 <footer class="site-footer">
   <div class="container site-footer__grid">
     <div class="site-footer__brand">
-      <img src="/images/logo.png" alt="{{ site.name }}" width="140" height="133" loading="lazy" eleventy:ignore>
+      <img class="{{ 'is-single' if site.logoStyle == 'single' }}" src="/images/{{ 'logo-white.png' if site.logoStyle == 'single' else 'logo.png' }}" alt="{{ site.name }}" width="140" height="133" loading="lazy" eleventy:ignore>
       <p>{{ site.footer.text }}</p>
     </div>
     <div>
