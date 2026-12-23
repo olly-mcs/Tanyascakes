@@ -697,15 +697,6 @@ p { margin: 0 0 1.1em; }
 .illo-scales:hover .illo-scales__bowl, .illo-scales.is-weighing .illo-scales__bowl { transform: translateY(2.6%); transition-duration: 0.35s; }
 .illo-scales:hover .illo-scales__needle, .illo-scales.is-weighing .illo-scales__needle { transform: rotate(205deg); transition-delay: 0.08s; }
 
-/* Spinning whisk (home welcome): on hover, or tap on phones, it twirls about its handle like it's whisking.
-   The whisk is drawn at about 43° to vertical, so each frame turns it upright, squeezes it across its axis
-   (a flat drawing of a symmetrical whisk reads as turning), then turns it back. */
-.illo-whisk { pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; transform-origin: 50% 49.5%; }
-.illo-whisk:hover, .illo-whisk.is-spinning { animation: whisk-twirl 0.34s linear infinite; }
-@keyframes whisk-twirl {
-  0%, 100% { transform: rotate(-18deg) rotate(42.6deg) scaleX(1) rotate(-42.6deg); }
-  50% { transform: rotate(-16deg) rotate(42.6deg) scaleX(0.28) rotate(-42.6deg); }
-}
 
 /* Animated stand mixer (About page head): the bowl shakes on hover or tap, the body gives a slight hum */
 .illo-mixer { aspect-ratio: 357 / 341; pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }

@@ -49,7 +49,7 @@ journalStrip: true
   <div class="container welcome__grid">
     <div class="welcome__media reveal">
       <img src="{{ h.welcome.image }}" alt="{{ h.welcome.alt }}" sizes="(max-width: 860px) 90vw, 45vw">
-      {%- set illo = "whisk" %}{% set illoClass = "illo--welcome illo-whisk" %}{% include "illo.njk" %}
+      {%- set illo = "whisk" %}{% set illoClass = "illo--welcome" %}{% include "illo.njk" %}
     </div>
     <div class="welcome__text reveal">
       <h2>{{ h.welcome.title | inline | safe }}</h2>

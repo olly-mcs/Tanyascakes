@@ -39,9 +39,6 @@
   }
 
   // Animated scales: a tap weighs on touch screens (hover does it with a mouse)
-  document.querySelectorAll(".illo-whisk").forEach(function (el) {
-    el.addEventListener("click", function () { el.classList.toggle("is-spinning"); });
-  });
   document.querySelectorAll(".illo-scales").forEach(function (el) {
     el.addEventListener("click", function () { el.classList.toggle("is-weighing"); });
   });

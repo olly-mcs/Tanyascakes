@@ -96,4 +96,4 @@ Any analytics must load only inside `loadOptionalScripts()` in `src/js/site.js`,
 - `site.icingDrip` turns on the glossy drip under the sticky header (`images/icing-drip.svg`, made by `scripts/icing-drip.py`; change the seed or colour there and copy the output into `src/images/`).
 - On scroll the header slides away and returns as a centred pill (`is-pill`, set in `src/js/site.js`; styles under "Header on scroll" in `site.css`). The icing drip only shows on the full header at the top of the page.
 - The FAQs scales are animated (`src/_includes/illo-scales.njk`): three layers in `src/images/illustrations/scales/` (body, needle, bowl). Hover, or tap on phones, presses the bowl and swings the needle.
-- The home page whisk twirls on hover or tap (`.illo-whisk` in `site.css`), and the About page stand mixer shakes its bowl (`src/_includes/illo-mixer.njk`, layers in `src/images/illustrations/mixer/`).
+- The About page stand mixer shakes its bowl on hover or tap (`src/_includes/illo-mixer.njk`, layers in `src/images/illustrations/mixer/`).
