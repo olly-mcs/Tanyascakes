@@ -650,3 +650,28 @@ p { margin: 0 0 1.1em; }
 .site-footer a:not(.button):hover, .site-footer a:not(.button):focus-visible {
   background-size: 100% 1px, 100% 1px;
 }
+
+/* Header on scroll: the full header slides away, then comes back as a centred pill (site.js adds the classes).
+   The header keeps its height (--header-h) so the page never jumps; only the pill takes clicks. */
+.site-header { transition: transform 0.32s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.32s; }
+.site-header.is-hidden { transform: translateY(-110%); opacity: 0; }
+.site-header.is-pill { height: var(--header-h, auto); padding-top: 0.75rem; background: transparent; border-bottom-color: transparent; backdrop-filter: none; pointer-events: none; }
+.site-header.is-pill .icing-drip { display: none; }
+.site-header.is-pill .site-header__inner {
+  position: relative; pointer-events: auto;
+  width: max-content; max-width: calc(100% - 1.5rem); gap: clamp(1.25rem, 2.5vw, 2.25rem);
+  padding: 0.4rem 0.45rem 0.4rem 1rem;
+  background: rgba(252, 248, 242, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--line); border-radius: 999px;
+  box-shadow: 0 12px 32px -14px rgba(63, 20, 84, 0.4);
+}
+.site-header.is-pill .site-logo img { width: 40px; }
+.site-header.is-pill .site-nav ul { gap: clamp(1rem, 1.8vw, 1.75rem); }
+.site-header.is-pill .site-nav a:not(.button) { padding-block: 0.3rem; }
+.site-header.is-pill .button--small { border-radius: 999px; outline: 0; box-shadow: inset 0 0 0 3px var(--plum), inset 0 0 0 4px var(--gold); }
+@media (max-width: 960px) {
+  .site-header.is-pill .site-header__inner { width: calc(100% - 1.5rem); padding: 0.3rem 0.4rem 0.3rem 0.9rem; }
+  .site-header.is-pill .nav-toggle { width: 42px; height: 42px; }
+  .site-header.is-pill .site-nav { top: calc(100% + 0.5rem); left: 0; right: 0; border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 16px 36px -16px rgba(63, 20, 84, 0.4); }
+  .site-header.is-pill .site-nav .button { border-radius: 999px; }
+}

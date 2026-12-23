@@ -11,6 +11,33 @@
     });
   }
 
+  // Header on scroll: slide the full header away, then bring it back as a centred pill.
+  var header = document.querySelector(".site-header");
+  if (header) {
+    var pill = false, busy = false, timer;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function setPill(on) {
+      if (on === pill || busy) return;
+      pill = on; busy = true;
+      if (on) header.style.setProperty("--header-h", header.offsetHeight + "px");
+      header.classList.add("is-hidden");
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        header.classList.toggle("is-pill", on);
+        header.classList.remove("is-hidden");
+        busy = false;
+        onScroll(); // catch up if the visitor kept scrolling meanwhile
+      }, reduce ? 0 : 320);
+    }
+    function onScroll() {
+      var y = window.scrollY;
+      if (!pill && y > 160) setPill(true);
+      else if (pill && y < 40) setPill(false);
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
   // Cookie banner. Choice is kept in localStorage as "accepted" or "declined".
   // Optional scripts (e.g. analytics) go in loadOptionalScripts() and only run after "accepted".
   var KEY = "tp-cookie-consent";
