@@ -93,7 +93,7 @@ Any analytics must load only inside `loadOptionalScripts()` in `src/js/site.js`,
 ## Logo and icing drip
 
 - `site.logoStyle` (Site settings in Pages CMS): `single` uses `images/logo-plum.png` in the header and `images/logo-white.png` in the footer; `colour` uses the original `images/logo.png`.
-- `site.icingDrip` turns on the icing edge under the header: the cream menu colour comes down in a wave over a glossy lilac icing band, with one drip on the left (`images/icing-drip.svg`, made by `python3 scripts/icing-drip.py > src/images/icing-drip.svg`; wave size, colours and the drip position are at the top of the script).
+- `site.icingDrip` turns on the wavy edge under the header: the cream menu colour flows down in a few big, flat waves edged with lilac (`images/icing-drip.svg`, made by `python3 scripts/icing-drip.py > src/images/icing-drip.svg`; the wave points, edge thickness and colours are at the top of the script).
 - On scroll the header slides away and returns as a centred pill (`is-pill`, set in `src/js/site.js`; styles under "Header on scroll" in `site.css`). The icing drip only shows on the full header at the top of the page.
 - The FAQs scales are animated (`src/_includes/illo-scales.njk`): three layers in `src/images/illustrations/scales/` (body, needle, bowl). Hover, or tap on phones, presses the bowl and swings the needle.
 - The About page stand mixer shakes its bowl on hover or tap (`src/_includes/illo-mixer.njk`, layers in `src/images/illustrations/mixer/`).

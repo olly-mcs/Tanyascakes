@@ -609,10 +609,10 @@ p { margin: 0 0 1.1em; }
 /* Glossy icing drip hanging under the sticky header (site.icingDrip). Drawn at 1:1 and cropped at the
    sides, so the drips stay the same size on every screen. Regenerate with scripts/icing-drip.py. */
 .site-header--icing { background: var(--cream); border-bottom: 0; backdrop-filter: none; }
-.icing-drip { position: absolute; left: 0; top: calc(100% - 1px); width: 100%; height: 124px; max-width: none; object-fit: cover; object-position: 0 0; pointer-events: none; user-select: none; z-index: 1; }
+.icing-drip { position: absolute; left: 0; top: calc(100% - 1px); width: 100%; height: 150px; max-width: none; object-fit: cover; object-position: 0 0; pointer-events: none; user-select: none; z-index: 1; }
 .site-header--icing .site-nav { z-index: 2; }
-.site-header--icing ~ main .page-head, .site-header--icing ~ main .page-head--split { padding-top: calc(clamp(3.5rem, 8vw, 6.5rem) + 1.5rem); }
-@media (max-width: 760px) { .icing-drip { height: 96px; } }
+.site-header--icing ~ main .page-head, .site-header--icing ~ main .page-head--split { padding-top: calc(clamp(3.5rem, 8vw, 6.5rem) + 3rem); }
+@media (max-width: 760px) { .icing-drip { height: 84px; } }
 
 /* Single-colour logo: white on the plum footer, without the cream disc */
 .site-footer__brand img.is-single { background: none; padding: 0; border-radius: 0; width: 120px; }
