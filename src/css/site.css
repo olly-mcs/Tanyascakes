@@ -626,3 +626,27 @@ p { margin: 0 0 1.1em; }
 .welcome--compact .signature { font-size: 1.4rem; margin: 0.25rem 0 0.75rem; }
 .welcome--compact .illo--welcome { width: clamp(100px, 10vw, 130px); right: -2.5rem; bottom: -1.75rem; }
 @media (max-width: 860px) { .welcome--compact .welcome__grid { grid-template-columns: 1fr; } }
+
+/* Gold underlines grow in from the left on hover instead of just appearing.
+   Menu links: no line at rest, full line on hover and on the current page.
+   Text links ("Find out more", "More about me", "Read the post"): a faint line at rest, gold grows over it. */
+.site-nav a:not(.button),
+.text-link, .treat__more, .post-grid--feature .post-card:first-child .post-card__body::after,
+.site-footer a:not(.button) {
+  border-bottom: 0;
+  background-image: linear-gradient(var(--gold), var(--gold)), linear-gradient(var(--line-soft, rgba(97, 32, 128, 0.18)), var(--line-soft, rgba(97, 32, 128, 0.18)));
+  background-repeat: no-repeat;
+  background-position: 0 100%, 0 100%;
+  background-size: 0% 1px, 100% 1px;
+  transition: background-size 0.4s cubic-bezier(0.22, 0.61, 0.36, 1), color 0.2s;
+}
+.site-nav a:not(.button), .site-footer a:not(.button) { background-size: 0% 1px, 0% 1px; }
+.site-nav a:not(.button) { padding-bottom: 0.4rem; }
+.site-footer a:not(.button) { padding-bottom: 0.1em; }
+.site-nav a:not(.button):hover, .site-nav a:not(.button):focus-visible, .site-nav a[aria-current="page"],
+.text-link:hover, .text-link:focus-visible,
+.treat:hover .treat__more, .treat:focus-visible .treat__more,
+.post-grid--feature .post-card:first-child:hover .post-card__body::after,
+.site-footer a:not(.button):hover, .site-footer a:not(.button):focus-visible {
+  background-size: 100% 1px, 100% 1px;
+}
