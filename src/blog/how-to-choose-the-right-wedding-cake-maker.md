@@ -2,7 +2,7 @@
 title: "How to Choose the Right Wedding Cake Maker: A Couple's Guide"
 fullTitle: "How to Choose a Wedding Cake Maker (Dorset Couple's Guide) | Tanya's Patisserie"
 description: "How to choose the right wedding cake maker: what to look for, questions to ask, how pricing works, allergies, tastings and timings. A practical guide from a Dorset wedding cake baker."
-category: "Advice"
+category: "Baking advice"
 date: 2026-12-18
 image: /images/bakes/four-tier-wedding-cake.jpg
 imageAlt: "Four-tier white wedding cake decorated with piped pearls"
