@@ -609,10 +609,10 @@ p { margin: 0 0 1.1em; }
 /* Glossy icing drip hanging under the sticky header (site.icingDrip). Drawn at 1:1 and cropped at the
    sides, so the drips stay the same size on every screen. Regenerate with scripts/icing-drip.py. */
 .site-header--icing { background: var(--cream); border-bottom: 0; backdrop-filter: none; }
-.icing-drip { position: absolute; left: 0; top: calc(100% - 1px); width: 100%; height: 180px; max-width: none; object-fit: cover; object-position: 0 0; pointer-events: none; user-select: none; z-index: 1; }
+.icing-drip { position: absolute; left: 0; top: calc(100% - 1px); width: 100%; height: 170px; max-width: none; object-fit: cover; object-position: 0 0; pointer-events: none; user-select: none; z-index: 1; }
 .site-header--icing .site-nav { z-index: 2; }
 .site-header--icing ~ main .page-head, .site-header--icing ~ main .page-head--split { padding-top: calc(clamp(3.5rem, 8vw, 6.5rem) + 4.5rem); }
-@media (max-width: 760px) { .icing-drip { height: 100px; } }
+@media (max-width: 760px) { .icing-drip { height: 94px; } }
 
 /* Single-colour logo: white on the plum footer, without the cream disc */
 .site-footer__brand img.is-single { background: none; padding: 0; border-radius: 0; width: 120px; }
@@ -718,3 +718,8 @@ p { margin: 0 0 1.1em; }
 @media (max-width: 960px) { .illo--head.illo-scales { position: relative; right: auto; top: auto; } }
 /* keep the hero words clear of the deepest dip in the wavy edge */
 .site-header--icing ~ main .hero-full__content { padding-top: 13rem; }
+
+/* slimmer bar above the wave */
+.site-header--icing:not(.is-pill) .site-header__inner { padding-block: 0.3rem; }
+.site-header--icing:not(.is-pill) .site-logo img { width: 66px; }
+@media (max-width: 960px) { .site-header--icing:not(.is-pill) .site-logo img { width: 56px; } }

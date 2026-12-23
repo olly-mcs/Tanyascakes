@@ -2,11 +2,11 @@
 # edged with a flat band of lilac icing. Flat colours, no shading. Drawn 1:1 in px and anchored to the
 # left of the screen (see .icing-drip in site.css).
 # Run: python3 scripts/icing-drip.py > src/images/icing-drip.svg
-W, H = 2600, 180
+W, H = 2600, 170
 CREAM, ICING = "#fcf8f2", "#e6bfe2"
 
 # Where the bottom of the cream sits (x, y). Few points, big differences = fewer, bolder hills and dips.
-CREAM_PTS = [(-80, 40), (0, 46), (210, 12), (440, 92), (650, 30), (880, 150), (1090, 20), (1300, 82), (1510, 8), (1760, 136), (2010, 34), (2250, 100), (2480, 14), (2680, 60)]
+CREAM_PTS = [(-80, 30), (0, 36), (210, 2), (440, 82), (650, 20), (880, 140), (1090, 10), (1300, 72), (1510, 2), (1760, 126), (2010, 24), (2250, 90), (2480, 4), (2680, 50)]
 # How thick the lilac edge is at those same points (it swells and thins a little, like poured icing).
 BAND = [13, 13, 10, 16, 11, 21, 10, 15, 9, 20, 11, 17, 10, 13]
 
