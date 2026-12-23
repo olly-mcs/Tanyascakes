@@ -1,65 +1,63 @@
-import random, math, sys
-random.seed(int(sys.argv[1]) if len(sys.argv)>1 else 7)
-W,H=2400,150
-BAND=22
-shapes=[]
-# wavy band bottom: build polygon top edge 0, bottom edge wavy via sum of sines
-pts=[]
-for x in range(0,W+1,20):
-    y=BAND+3*math.sin(x/97)+2.2*math.sin(x/41+1.3)
-    pts.append((x,y))
-band="M0,-4 L%d,-4 "%W+" ".join("L%d,%.1f"%(x,y) for x,y in reversed(pts))+" Z"
-shapes.append(f'<path d="{band}"/>')
-x=random.uniform(10,40)
-LEFT=1150   # the left of the screen on every width (the image is cropped from the centre): more drips here
-while x<W-20:
-    w=random.uniform(14,24)                    # thinner drips
-    kind=random.random()
-    if kind<0.25: L=random.uniform(8,14)      # small bump
-    elif kind<0.7: L=random.uniform(24,50)
-    elif kind<0.9: L=random.uniform(60,92)    # long drip
-    else: L=random.uniform(100,128)           # a few extra-long ones
-    stem=w*random.uniform(0.55,0.68)
-    rx=stem/2*random.uniform(1.12,1.28)       # tip only a little wider than the stem...
-    ry=rx*random.uniform(1.3,1.5)             # ...and longer than it is wide: less round
-    yb=BAND-3
-    cy=BAND+L-ry
-    shapes.append(f'<rect x="{x-stem/2:.1f}" y="{yb:.1f}" width="{stem:.1f}" height="{max(1,cy-yb):.1f}" rx="{stem/2:.1f}"/>')
-    shapes.append(f'<ellipse cx="{x:.1f}" cy="{cy:.1f}" rx="{rx:.1f}" ry="{ry:.1f}"/>')
-    x+=random.uniform(30,72) if x<LEFT else random.uniform(60,140)
-svg=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
+# Makes src/images/icing-drip.svg: the cream menu colour comes down in a soft wave, with a glossy band of
+# lilac icing following it and a single drip near the left. Drawn 1:1 in px and anchored to the left of the
+# screen (see .icing-drip in site.css), so the drip always sits in the left-hand column.
+# Run: python3 scripts/icing-drip.py > src/images/icing-drip.svg
+import math
+W, H = 2600, 84
+P, AMP, BASE, BAND = 150, 7, 12, 12      # wave length, wave height, cream depth, icing thickness
+CREAM, ICING = "#fcf8f2", "#e6bfe2"
+DRIP_X, DRIP_L = 92, 42                   # drip position from the left, and how far it hangs below the band
+
+def wave(off):
+    return lambda x: BASE + off + AMP * math.sin(2 * math.pi * (x - P / 4) / P)
+
+def band_path(top, bottom):
+    xs = range(-30, W + 31, 6)   # run past both edges so the soft blur doesn't round off the ends
+    d = "M0,%.1f " % top(0) + " ".join("L%d,%.1f" % (x, top(x)) for x in xs)
+    d += " " + " ".join("L%d,%.1f" % (x, bottom(x)) for x in reversed(xs)) + " Z"
+    return d
+
+cream = wave(0)
+icing_top, icing_bottom = wave(-4), wave(BAND)
+cream_d = "M-30,-2 L%d,-2 " % (W + 30) + " ".join("L%d,%.1f" % (x, cream(x)) for x in range(W + 30, -31, -6)) + " Z"
+yb = icing_bottom(DRIP_X) - 4
+stem, rx = 13, 8.2
+ry = rx * 1.4
+cy = icing_bottom(DRIP_X) + DRIP_L - ry
+
+print(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
   <defs>
-    <filter id="icing" x="-2%" y="-20%" width="104%" height="160%" color-interpolation-filters="sRGB">
-      <!-- merge the band and drips into one soft, organic shape -->
-      <feGaussianBlur in="SourceAlpha" stdDeviation="3.6" result="blur"/>
+    <filter id="icing" filterUnits="userSpaceOnUse" x="-40" y="-10" width="{W + 80}" height="{H + 20}" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur"/>
       <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 22 -9" result="goo"/>
-      <!-- base colour -->
-      <feFlood flood-color="#e6bfe2" result="col"/>
-      <feComposite in="col" in2="goo" operator="in" result="base"/>
-      <!-- height map for lighting: thicker in the middle of each drip -->
-      <feGaussianBlur in="goo" stdDeviation="4.5" result="bump"/>
-      <feDiffuseLighting in="bump" surfaceScale="6" diffuseConstant="1.08" lighting-color="#ffffff" result="diffuse">
+      <feFlood flood-color="{ICING}"/>
+      <feComposite in2="goo" operator="in" result="base"/>
+      <feGaussianBlur in="goo" stdDeviation="3.5" result="bump"/>
+      <feDiffuseLighting in="bump" surfaceScale="5" diffuseConstant="1.08" lighting-color="#fff" result="diffuse">
         <feDistantLight azimuth="235" elevation="50"/>
       </feDiffuseLighting>
       <feComponentTransfer in="diffuse" result="diffuseSoft"><feFuncR type="linear" slope="0.42" intercept="0.62"/><feFuncG type="linear" slope="0.42" intercept="0.62"/><feFuncB type="linear" slope="0.42" intercept="0.62"/></feComponentTransfer>
       <feComposite in="diffuseSoft" in2="goo" operator="in" result="diffuseIn"/>
       <feBlend in="base" in2="diffuseIn" mode="multiply" result="shaded"/>
-      <!-- glossy highlights -->
-      <feSpecularLighting in="bump" surfaceScale="7" specularConstant="1.5" specularExponent="38" lighting-color="#ffffff" result="spec">
+      <feSpecularLighting in="bump" surfaceScale="6" specularConstant="1.4" specularExponent="34" lighting-color="#fff" result="spec">
         <feDistantLight azimuth="250" elevation="38"/>
       </feSpecularLighting>
       <feComposite in="spec" in2="goo" operator="in" result="specIn"/>
       <feComposite in="shaded" in2="specIn" operator="arithmetic" k1="0" k2="1" k3="0.9" k4="0" result="lit"/>
-      <!-- cast shadow on the page below -->
-      <feGaussianBlur in="goo" stdDeviation="4" result="sblur"/>
-      <feOffset in="sblur" dy="5" result="soff"/>
-      <feFlood flood-color="#3f1454" flood-opacity="0.25"/>
+      <feGaussianBlur in="goo" stdDeviation="3.5" result="sblur"/>
+      <feOffset in="sblur" dy="4" result="soff"/>
+      <feFlood flood-color="#3f1454" flood-opacity="0.22"/>
       <feComposite in2="soff" operator="in" result="shadow"/>
       <feMerge><feMergeNode in="shadow"/><feMergeNode in="lit"/></feMerge>
     </filter>
+    <filter id="creamEdge" x="-1%" y="-30%" width="102%" height="170%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.2" flood-color="#3f1454" flood-opacity="0.12"/>
+    </filter>
   </defs>
-  <g filter="url(#icing)" fill="#000">
-    {chr(10).join("    "+s for s in shapes)}
+  <g filter="url(#icing)">
+    <path d="{band_path(icing_top, icing_bottom)}"/>
+    <rect x="{DRIP_X - stem / 2:.1f}" y="{yb:.1f}" width="{stem}" height="{cy - yb:.1f}" rx="{stem / 2}"/>
+    <ellipse cx="{DRIP_X}" cy="{cy:.1f}" rx="{rx}" ry="{ry:.1f}"/>
   </g>
-</svg>'''
-open("icing-drip.svg","w").write(svg)
+  <path d="{cream_d}" fill="{CREAM}" filter="url(#creamEdge)"/>
+</svg>''')
